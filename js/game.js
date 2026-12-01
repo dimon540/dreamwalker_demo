@@ -44,11 +44,10 @@ function showStep() {
             ${step.name === true ? `<div class="speaker"><span class="speaker-orbit">✦</span>${escapeHtml(player.name || "Єва")}</div>` : `<div class="speaker narrator"><span class="speaker-orbit">✧</span>Оповідач</div>`}
             <div id="dialogue" aria-live="polite"></div>
             <div id="choice-list" class="choice-list"></div>
-            <div class="dialogue-hint" id="dialogue-hint">${isChoice ? "ОБЕРИ СВІЙ ШЛЯХ" : "НАТИСНИ, ЩОБ ПРОДОВЖИТИ"}</div>
+            <button id="next-button" class="game-button" onclick="nextStep()" ${isChoice ? "hidden" : ""}>
+              ${step.ending ? "Завершити пролог" : "Далі"} <i>→</i>
+            </button>
           </div>
-          <button id="next-button" class="game-button" onclick="nextStep()" ${isChoice ? "hidden" : ""}>
-            ${step.ending ? "Завершити пролог" : "Далі"}
-          </button>
         </div>
         <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
       </main>

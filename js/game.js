@@ -18,6 +18,10 @@ function startScene(sceneName) {
     currentSceneName = sceneName;
     currentScene = scene;
     currentStep = 0;
+    if (sceneName === "scene4") {
+        window.__dreamAlarmPlayed = false;
+        window.__dreamPhonePlayed = false;
+    }
     playSceneAudio(sceneName);
     showStep();
 }
@@ -57,7 +61,17 @@ function showStep() {
     bg.className = "background-show";
     if (step.visual === "morning-room") {
         bg.classList.add("background-morning-room");
+        bg.classList.add(step.roomFocus ? `room-focus-${step.roomFocus}` : "room-focus-default");
         bg.style.backgroundImage = "none";
+        bg.innerHTML = `
+          <div class="room-window"><div class="window-sky"></div><div class="window-sun"></div><div class="window-city"></div><div class="window-mullion vertical"></div><div class="window-mullion horizontal"></div><div class="curtain curtain-left"></div><div class="curtain curtain-right"></div></div>
+          <div class="room-wall-art"><span>✦</span><i></i><b></b></div>
+          <div class="room-lamp"><i></i><b></b></div>
+          <div class="room-nightstand"><div class="nightstand-drawer"></div><div class="room-clock"><span>07:14</span></div><div class="room-phone"><i></i></div></div>
+          <div class="room-bed"><div class="bed-headboard"></div><div class="bed-pillow"></div><div class="bed-duvet"></div></div>
+          <div class="room-sunlight"></div>
+          <div class="room-phone-card"><span class="phone-card-brand">✦ AURORA ENTERTAINMENT</span><b>Відкрито набір талантів</b><small>Зроби перший крок до своєї мрії.</small></div>
+        `;
     } else {
         bg.style.backgroundImage = step.background ? `url("${step.background}")` : "none";
     }

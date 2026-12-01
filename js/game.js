@@ -29,6 +29,7 @@ function showStep() {
 
     const step = currentScene.steps[currentStep];
     updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length);
+    playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length);
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
 
     app.innerHTML = `
@@ -194,6 +195,7 @@ function updateSceneAudio(sceneName, stepIndex, totalSteps) {
 }
 
 function stopSceneAudio() {
+    stopDreamLayers();
     [sceneMusic, citySound].forEach(audio => {
         if (!audio) return;
         audio.pause();
@@ -207,4 +209,148 @@ function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
+}
+
+
+// Procedural sound design for the later prologue scenes.
+// No external audio files are required; all layers are generated with Web Audio.
+let dreamAudio = null;
+let dreamAudioNodes = [];
+
+function audioContext() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!dreamAudio) dreamAudio = new Ctx();
+    if (dreamAudio.state === "suspended") dreamAudio.resume().catch(() => {});
+    return dreamAudio;
+}
+
+function makeNoise(ctx) {
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.22;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    return source;
+}
+
+function stopDreamLayers() {
+    dreamAudioNodes.forEach(node => {
+        try { if (node.stop) node.stop(); } catch (_) {}
+        try { if (node.disconnect) node.disconnect(); } catch (_) {}
+    });
+    dreamAudioNodes = [];
+}
+
+function tone(ctx, frequency, type, volume, destination) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = frequency;
+    gain.gain.value = volume;
+    osc.connect(gain);
+    gain.connect(destination || ctx.destination);
+    osc.start();
+    dreamAudioNodes.push(osc, gain);
+    return { osc, gain };
+}
+
+function noiseLayer(ctx, volume, filterType, cutoff) {
+    const source = makeNoise(ctx);
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+    filter.type = filterType;
+    filter.frequency.value = cutoff;
+    gain.gain.value = volume;
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    source.start();
+    dreamAudioNodes.push(source, filter, gain);
+    return { source, filter, gain };
+}
+
+function playDreamSceneAudio(sceneName, stepIndex, totalSteps) {
+    const ctx = audioContext();
+    if (!ctx) return;
+    const progress = totalSteps > 1 ? stepIndex / (totalSteps - 1) : 1;
+
+    if (sceneName === "scene2") {
+        if (!dreamAudioNodes.length) {
+            const wind = noiseLayer(ctx, 0.00001, "lowpass", 520);
+            wind.gain.gain.setTargetAtTime(0.035, ctx.currentTime, 1.8);
+            const distant = noiseLayer(ctx, 0.00001, "bandpass", 1150);
+            distant.gain.gain.setTargetAtTime(0.012, ctx.currentTime, 2.4);
+            const hum = tone(ctx, 110, "sine", 0.00001);
+            hum.gain.gain.setTargetAtTime(0.018, ctx.currentTime, 2.5);
+            const shimmer = tone(ctx, 440, "sine", 0.00001);
+            shimmer.gain.gain.setTargetAtTime(0.003, ctx.currentTime, 3);
+        }
+        const fade = Math.max(0, 1 - progress * 0.9);
+        dreamAudioNodes.forEach(node => {
+            if (node.gain && node.gain.gain) node.gain.gain.setTargetAtTime(
+                (node === dreamAudioNodes[2] ? 0.012 : 0.025) * fade,
+                ctx.currentTime, 0.8
+            );
+        });
+        return;
+    }
+
+    if (sceneName === "scene3") {
+        if (!dreamAudioNodes.length) {
+            const pad = tone(ctx, 174.61, "sine", 0.00001);
+            pad.gain.gain.setTargetAtTime(0.012, ctx.currentTime, 3);
+            const upper = tone(ctx, 261.63, "sine", 0.00001);
+            upper.gain.gain.setTargetAtTime(0.006, ctx.currentTime, 3.5);
+            const air = noiseLayer(ctx, 0.00001, "lowpass", 850);
+            air.gain.gain.setTargetAtTime(0.008, ctx.currentTime, 2.5);
+        }
+        const fade = Math.max(0, 1 - Math.max(0, progress - 0.72) / 0.28);
+        dreamAudioNodes.forEach(node => {
+            if (node.gain && node.gain.gain) node.gain.gain.setTargetAtTime(
+                (node === dreamAudioNodes[2] ? 0.008 : 0.012) * fade,
+                ctx.currentTime, 1.2
+            );
+        });
+        return;
+    }
+
+    if (sceneName === "scene4") {
+        if (!dreamAudioNodes.length) {
+            const room = noiseLayer(ctx, 0.00001, "lowpass", 260);
+            room.gain.gain.setTargetAtTime(0.009, ctx.currentTime, 2);
+        }
+        // A gentle two-note alarm at the awakening, then a short phone chime.
+        if (stepIndex === 1 && !window.__dreamAlarmPlayed) {
+            window.__dreamAlarmPlayed = true;
+            [0, 0.42, 0.84, 1.26].forEach((delay, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.value = i % 2 ? 880 : 660;
+                gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.045, ctx.currentTime + delay + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + 0.22);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.24);
+            });
+        }
+        if (stepIndex === 10 && !window.__dreamPhonePlayed) {
+            window.__dreamPhonePlayed = true;
+            [784, 1046].forEach((hz, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine"; osc.frequency.value = hz;
+                gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.13);
+                gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + i * 0.13 + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.13 + 0.42);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + i * 0.13); osc.stop(ctx.currentTime + i * 0.13 + 0.45);
+            });
+        }
+        return;
+    }
+
+    stopDreamLayers();
 }

@@ -61,7 +61,8 @@ function showStep() {
     bg.className = "background-show";
     if (step.visual === "morning-room") {
         bg.classList.add("background-morning-room");
-        bg.classList.add(step.roomFocus ? `room-focus-${step.roomFocus}` : "room-focus-default");
+        const roomFocus = currentSceneName === "scene4" && currentStep >= 11 ? "message" : currentSceneName === "scene4" && currentStep >= 10 ? "phone" : "default";
+        bg.classList.add(`room-focus-${roomFocus}`);
         bg.style.backgroundImage = "none";
         bg.innerHTML = `
           <div class="room-window"><div class="window-sky"></div><div class="window-sun"></div><div class="window-city"></div><div class="window-mullion vertical"></div><div class="window-mullion horizontal"></div><div class="curtain curtain-left"></div><div class="curtain curtain-right"></div></div>

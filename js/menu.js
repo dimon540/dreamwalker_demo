@@ -158,6 +158,7 @@ function confirmName(){
     player = { name, traits: {}, personality: {}, personalityCompleted: false };
     personalityScores = Object.fromEntries(personalityTraitNames.map(key => [key, 0]));
     personalityQuestionIndex = 0;
+    personalityChosenTraits = [];
     showPersonalityIntro();
 }
 
@@ -177,6 +178,7 @@ const personalityTraitLabels = {
 
 let personalityScores = {};
 let personalityQuestionIndex = 0;
+let personalityChosenTraits = [];
 
 const personalityQuestions = [
     {
@@ -284,6 +286,7 @@ function showPersonalityQuestion(){
 function choosePersonalityAnswer(trait){
     if (!personalityTraitNames.includes(trait)) return;
     personalityScores[trait] = (personalityScores[trait] || 0) + 1;
+    personalityChosenTraits[personalityQuestionIndex] = trait;
     personalityQuestionIndex += 1;
     if (personalityQuestionIndex < personalityQuestions.length) showPersonalityQuestion();
     else showPersonalityResult();
@@ -292,10 +295,11 @@ function choosePersonalityAnswer(trait){
 function personalityBack(){
     if (personalityQuestionIndex > 0) {
         personalityQuestionIndex -= 1;
-        const previous = personalityQuestions[personalityQuestionIndex];
-        // Re-answering a previous question replaces its contribution.
-        const existing = previous.answers.find(answer => personalityScores[answer.trait] > 0);
-        if (existing) personalityScores[existing.trait] -= 1;
+        const previousTrait = personalityChosenTraits[personalityQuestionIndex];
+        if (previousTrait) {
+            personalityScores[previousTrait] = Math.max(0, (personalityScores[previousTrait] || 0) - 1);
+            personalityChosenTraits[personalityQuestionIndex] = null;
+        }
         showPersonalityQuestion();
     } else {
         showPersonalityIntro();

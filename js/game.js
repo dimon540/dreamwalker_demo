@@ -48,14 +48,23 @@ function showStep() {
             ${step.name === true ? `<div class="speaker"><span class="speaker-orbit">✦</span>${escapeHtml(player.name || "Єва")}</div>` : `<div class="speaker narrator"><span class="speaker-orbit">✧</span>Оповідач</div>`}
             <div id="dialogue" aria-live="polite"></div>
             <div id="choice-list" class="choice-list"></div>
-            <button id="next-button" class="game-button" onclick="nextStep()" ${isChoice ? "hidden" : ""}>
-              ${step.ending ? "Завершити пролог" : "Далі"} <i>→</i>
+            <button id="next-button" class="game-button" type="button" ${isChoice ? "hidden" : ""}>
+              ${step.ending ? "Завершити пролог" : (currentSceneName === "scene1" && currentStep === currentScene.steps.length - 1 ? "Продовжити" : "Далі")} <i>→</i>
             </button>
           </div>
         </div>
         <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
       </main>
     `;
+
+    const nextButton = document.getElementById("next-button");
+    if (nextButton) {
+        nextButton.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            nextStep();
+        });
+    }
 
     const bg = document.getElementById("background");
     bg.className = "background-show";
@@ -164,11 +173,11 @@ function nextStep() {
         return;
     }
 
-    const next = {
+    const next = step?.nextScene || ({
         scene1: "scene2",
         scene2: "scene3",
         scene3: "scene4"
-    }[currentSceneName];
+    }[currentSceneName]);
 
     if (next && scenes[next]) startScene(next);
     else showMenu();

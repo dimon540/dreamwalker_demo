@@ -5,46 +5,46 @@
 scenes.scene2 = {
     title: "Зов",
     steps: [
-        { background: "assets/backgrounds/scene2_1.jpg", camera: "far", text: "Ти продовжуєш іти вулицею. Навколо, як і раніше, рухаються люди. Світло рекламних екранів відбивається у вікнах хмарочосів." },
-        { background: "assets/backgrounds/scene2_1.jpg", camera: "close", name: true, text: "..." },
-        { background: "assets/backgrounds/scene2_2.jpg", camera: "far", text: "Однак щось здається неправильним. Ти озираєшся. Шум міста стає трохи тихішим." },
-        { background: "assets/backgrounds/scene2_2.jpg", name: true, text: "Дивно... Хіба тут не було гучніше?" },
-        { background: "assets/backgrounds/scene2_3.jpg", camera: "close", text: "Ти зупиняєшся. Повз проходять люди, але тепер їхні голоси звучать ніби здалеку. Між тобою та світом наче виросла невидима стіна." },
-        { background: "assets/backgrounds/scene2_3.jpg", name: true, text: "Що відбувається?.." },
-        { background: "assets/backgrounds/scene2_3.jpg", text: "Вітер проноситься між будівлями. Музика стихає. Один із величезних голографічних екранів раптово гасне." },
-        { background: "assets/backgrounds/scene2_4.jpg", text: "Потім другий. За ним — ще один. Яскраві барви зникають, і вулиця повільно темнішає." },
-        { background: "assets/backgrounds/scene2_4.jpg", name: true, text: "Ей... Це частина якогось шоу?" },
-        { background: "assets/backgrounds/scene2_4.jpg", text: "Відповіді немає. Ти переводиш погляд на людей і лише тепер помічаєш дивність: натовп стає дедалі меншим." },
-        { background: "assets/backgrounds/scene2_5.jpg", text: "Вони не йдуть і не тікають. Просто зникають один за одним. Ще мить тому вулиця була переповнена, а тепер навколо залишилися лише одиниці." },
-        { background: "assets/backgrounds/scene2_5.jpg", name: true, text: "Зачекайте... Мені це не подобається." },
-        { background: "assets/backgrounds/scene2_5.jpg", camera: "far", text: "Останні силуети розчиняються вдалині. Місто порожніє. Уперше за весь час ти залишаєшся зовсім сама." },
-        { background: "assets/backgrounds/scene2_5.jpg", camera: "far", text: "Порожні вулиці. Порожні тротуари. Темні вікна. Тиша." },
-        { background: "assets/backgrounds/scene2_5.jpg", name: true, text: "Тут є хтось?.." },
-        { background: "assets/backgrounds/scene2_5.jpg", text: "Твій голос луною розноситься між будівлями. Ніхто не відповідає. Минає кілька секунд абсолютної тиші." },
-        { background: "assets/backgrounds/scene2_5.jpg", camera: "far", text: "І саме тоді ти помічаєш це. Десь далеко попереду з'являється м'яке біле сяйво. Воно майже непомітне, але серед спорожнілого міста виділяється одразу." },
-        { background: "assets/backgrounds/scene2_5.jpg", name: true, text: "Що це?.." },
-        { background: "assets/backgrounds/scene2_5.jpg", text: "Світло не блимає і не рухається. Воно просто існує. І чомусь здається знайомим. Ти не можеш пояснити чому, але відчуваєш дивне бажання наблизитися. Ніби щось кличе тебе вперед." },
-        { background: "assets/backgrounds/scene2_5.jpg", name: true, text: "..." },
-        { background: "assets/backgrounds/scene2_5.jpg", text: "Ти робиш перший крок у бік світла. Екран поступово затемнюється.", ending: false }
+        { background: "assets/backgrounds/5388803124954339531.jpg", camera: "far", text: "Ти продовжуєш іти вулицею. Навколо, як і раніше, рухаються люди. Світло рекламних екранів відбивається у вікнах хмарочосів." },
+        { background: "assets/backgrounds/5388803124954339531.jpg", camera: "close", name: true, text: "..." },
+        { background: "assets/backgrounds/5388803124954339533.jpg", camera: "far", text: "Однак щось здається неправильним. Ти озираєшся. Шум міста стає трохи тихішим." },
+        { background: "assets/backgrounds/5388803124954339533.jpg", name: true, text: "Дивно... Хіба тут не було гучніше?" },
+        { background: "assets/backgrounds/5388803124954339534.jpg", camera: "close", text: "Ти зупиняєшся. Повз проходять люди, але тепер їхні голоси звучать ніби здалеку. Між тобою та світом наче виросла невидима стіна." },
+        { background: "assets/backgrounds/5388803124954339534.jpg", name: true, text: "Що відбувається?.." },
+        { background: "assets/backgrounds/5388803124954339534.jpg", text: "Вітер проноситься між будівлями. Музика стихає. Один із величезних голографічних екранів раптово гасне." },
+        { background: "assets/backgrounds/5388803124954339535.jpg", text: "Потім другий. За ним — ще один. Яскраві барви зникають, і вулиця повільно темнішає." },
+        { background: "assets/backgrounds/5388803124954339535.jpg", name: true, text: "Ей... Це частина якогось шоу?" },
+        { background: "assets/backgrounds/5388803124954339535.jpg", text: "Відповіді немає. Ти переводиш погляд на людей і лише тепер помічаєш дивність: натовп стає дедалі меншим." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", text: "Вони не йдуть і не тікають. Просто зникають один за одним. Ще мить тому вулиця була переповнена, а тепер навколо залишилися лише одиниці." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", name: true, text: "Зачекайте... Мені це не подобається." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", camera: "far", text: "Останні силуети розчиняються вдалині. Місто порожніє. Уперше за весь час ти залишаєшся зовсім сама." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", camera: "far", text: "Порожні вулиці. Порожні тротуари. Темні вікна. Тиша." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", name: true, text: "Тут є хтось?.." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", text: "Твій голос луною розноситься між будівлями. Ніхто не відповідає. Минає кілька секунд абсолютної тиші." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", camera: "far", text: "І саме тоді ти помічаєш це. Десь далеко попереду з'являється м'яке біле сяйво. Воно майже непомітне, але серед спорожнілого міста виділяється одразу." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", name: true, text: "Що це?.." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", text: "Світло не блимає і не рухається. Воно просто існує. І чомусь здається знайомим. Ти не можеш пояснити чому, але відчуваєш дивне бажання наблизитися. Ніби щось кличе тебе вперед." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", name: true, text: "..." },
+        { background: "assets/backgrounds/5388803124954339536.jpg", text: "Ти робиш перший крок у бік світла. Екран поступово затемнюється.", ending: false }
     ]
 };
 
 scenes.scene3 = {
     title: "Двері",
     steps: [
-        { background: "assets/backgrounds/scene3_1.jpg", camera: "far", text: "З темряви повільно проступає порожня вулиця. Ти йдеш уперед. Навколо панує тиша. Більше немає ні людей, ні звичного шуму міста." },
-        { background: "assets/backgrounds/scene3_2.jpg", camera: "far", text: "Лише далеке біле сяйво попереду. З кожним кроком воно стає яскравішим." },
-        { background: "assets/backgrounds/scene3_3.jpg", name: true, text: "Що це таке?.." },
-        { background: "assets/backgrounds/scene3_4.jpg", text: "Ти продовжуєш іти. Світло поступово заповнює вулицю, торкається порожнього асфальту й відбивається на фасадах." },
-        { background: "assets/backgrounds/scene3_5.jpg", text: "Дивно, але ти відчуваєш спокій. Наче страх кудись зник. Нарешті ти зупиняєшся." },
-        { background: "assets/backgrounds/scene3_6.jpg", camera: "far", text: "Перед тобою стоїть двері. Високі, білі. Без стін. Без будівлі. Без жодної опори. Вони просто існують посеред порожнього міста." },
-        { background: "assets/backgrounds/scene3_7.jpg", name: true, text: "Двері?.. Посеред вулиці?.." },
-        { background: "assets/backgrounds/scene3_8.jpg", text: "Раптом поверхня дверей починає м'яко світитися. На ній поступово проступають слова. Ти мимоволі робиш крок ближче." },
-        { background: "assets/backgrounds/scene3_8.jpg", name: true, text: "«Ким ти хочеш стати?»" },
-        { background: "assets/backgrounds/scene3_9.jpg", name: true, text: "Ким я хочу стати?.." },
-        { background: "assets/backgrounds/scene3_9.jpg", text: "Ти опускаєш погляд. Питання здається простим. Але відповіді чомусь немає." },
+        { background: "assets/backgrounds/5390876666445370987.jpg", camera: "far", text: "З темряви повільно проступає порожня вулиця. Ти йдеш уперед. Навколо панує тиша. Більше немає ні людей, ні звичного шуму міста." },
+        { background: "assets/backgrounds/5390876666445370988.jpg", camera: "far", text: "Лише далеке біле сяйво попереду. З кожним кроком воно стає яскравішим." },
+        { background: "assets/backgrounds/5390876666445370989.jpg", name: true, text: "Що це таке?.." },
+        { background: "assets/backgrounds/5390876666445370989.jpg", text: "Ти продовжуєш іти. Світло поступово заповнює вулицю, торкається порожнього асфальту й відбивається на фасадах." },
+        { background: "assets/backgrounds/5390876666445370989.jpg", text: "Дивно, але ти відчуваєш спокій. Наче страх кудись зник. Нарешті ти зупиняєшся." },
+        { background: "assets/backgrounds/5390876666445370989.jpg", camera: "far", text: "Перед тобою стоїть двері. Високі, білі. Без стін. Без будівлі. Без жодної опори. Вони просто існують посеред порожнього міста." },
+        { background: "assets/backgrounds/5390876666445370989.jpg", name: true, text: "Двері?.. Посеред вулиці?.." },
+        { background: "assets/backgrounds/5390876666445370990.jpg", text: "Раптом поверхня дверей починає м'яко світитися. На ній поступово проступають слова. Ти мимоволі робиш крок ближче." },
+        { background: "assets/backgrounds/5390876666445370990.jpg", name: true, text: "«Ким ти хочеш стати?»" },
+        { background: "assets/backgrounds/5390876666445370990.jpg", name: true, text: "Ким я хочу стати?.." },
+        { background: "assets/backgrounds/5390876666445370990.jpg", text: "Ти опускаєш погляд. Питання здається простим. Але відповіді чомусь немає." },
         {
-            background: "assets/backgrounds/scene3_9.jpg",
+            background: "assets/backgrounds/5390876666445370990.jpg",
             text: "На дверях усе ще світиться питання. Якою буде твоя відповідь?",
             choices: [
                 { label: "Я хочу стати найкращою", reply: "Якщо я йду вперед... то тільки до кінця.", stat: "ambition" },
@@ -53,12 +53,15 @@ scenes.scene3 = {
                 { label: "Я не знаю", reply: "Якби я знала відповідь, я б тут не стояла...", stat: "uncertainty" }
             ]
         },
-        { background: "assets/backgrounds/scene3_9.jpg", text: "Ти знову дивишся на двері. Слова на поверхні починають зникати. Залишається лише м'яке біле сяйво." },
-        { background: "assets/backgrounds/scene3_9.jpg", text: "Ти відчуваєш, що маєш зробити крок. Не тому, що розумієш. А тому, що не можеш інакше." },
-        { background: "assets/backgrounds/scene3_9.jpg", text: "Ти повільно простягаєш руку й торкаєшся ручки. Світ навколо завмирає." },
-        { background: "assets/backgrounds/scene3_9.jpg", name: true, text: "..." },
-        { background: "assets/backgrounds/scene3_9.jpg", text: "Двері відчиняються. Біле світло миттєво заповнює весь простір." },
-        { background: "assets/backgrounds/scene3_9.jpg", visual: "whiteout", text: "Місто зникає. Хмарочоси розчиняються. Звук пропадає повністю. Останній кадр — нескінченна білизна.", ending: false }
+        { background: "assets/backgrounds/5390876666445370991.jpg", text: "Ти знову дивишся на двері. Слова на поверхні починають зникати. Залишається лише м'яке біле сяйво." },
+        { background: "assets/backgrounds/5390876666445370991.jpg", text: "Ти відчуваєш, що маєш зробити крок. Не тому, що розумієш. А тому, що не можеш інакше." },
+        { background: "assets/backgrounds/5390876666445370992.jpg", text: "Ти повільно простягаєш руку й торкаєшся ручки. Світ навколо завмирає." },
+        { background: "assets/backgrounds/5390876666445370992.jpg", name: true, text: "..." },
+        { background: "assets/backgrounds/5390876666445370993.jpg", text: "Двері відчиняються. Біле світло виривається назовні й починає заповнювати вулицю." },
+        { background: "assets/backgrounds/5390876666445370994.jpg", text: "Світло стрімко наближається. Не залишається жодного місця, якого б воно не торкнулося." },
+        { background: "assets/backgrounds/5390876666445370995.jpg", text: "Фасади хмарочосів розчиняються у сяйві. Місто втрачає обриси." },
+        { background: "assets/backgrounds/5390876666445370996.jpg", text: "Ще мить — і зникає навіть відчуття простору." },
+        { background: "assets/backgrounds/5390876666445370997.jpg", visual: "whiteout", text: "Звук пропадає повністю. Останній кадр — нескінченна білизна.", ending: false }
     ]
 };
 

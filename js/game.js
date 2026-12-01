@@ -1,484 +1,186 @@
-// =========================
-// GAME ENGINE
-// =========================
-
-console.log("Двигун гри запущено.");
-
+// DREAMWALKER — visual novel runner
+// Scene 1 data and its artwork are intentionally left untouched.
 
 let currentScene = null;
-
+let currentSceneName = null;
 let currentStep = 0;
-
 let typing = false;
-
-let typingTimer;
-
-
-// Аудіо
-
+let typingTimer = null;
 let sceneMusic = null;
-
 let citySound = null;
 
-
-
-// =========================
-// START SCENE
-// =========================
-
-function startScene(sceneName){
-
-
+function startScene(sceneName) {
     const scene = scenes[sceneName];
-
-
-    if(!scene){
-
-        console.error(
-            "Сцена не знайдена:",
-            sceneName
-        );
-
+    if (!scene) {
+        console.error("Сцена не найдена:", sceneName);
         return;
-
     }
-
-
-
+    currentSceneName = sceneName;
     currentScene = scene;
-
     currentStep = 0;
-
-
-
     playSceneAudio(sceneName);
-
-
-
     showStep();
-
-
 }
 
-
-
-
-
-// =========================
-// SHOW STEP
-// =========================
-
-function showStep(){
-
-
+function showStep() {
+    if (!currentScene || !currentScene.steps[currentStep]) return;
     clearInterval(typingTimer);
+    typing = false;
 
+    const step = currentScene.steps[currentStep];
+    const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
 
-
-    const step =
-    currentScene.steps[currentStep];
-
-
-
-   app.innerHTML = `
-<div class="screen screen-intro">
-
-
-    <div class="screen">
-
-
-        <div id="background"></div>
-
-
-
-        <div id="dialogue-box">
-
-
-          ${
-    step.name === true
-    ?
-    `
-    <div class="speaker">
-        ${player.name}
-    </div>
-    `
-    :
-    ""
-}
-
-
-            <div id="dialogue"></div>
-
-
-
+    app.innerHTML = `
+      <main class="screen screen-intro">
+        <div class="screen">
+          <div id="background" class="background-show"></div>
+          <div id="dialogue-box">
+            ${step.name === true ? `<div class="speaker">${escapeHtml(player.name)}</div>` : ""}
+            <div id="dialogue" aria-live="polite"></div>
+            <div id="choice-list" class="choice-list"></div>
+          </div>
+          <button id="next-button" class="game-button" onclick="nextStep()" ${isChoice ? "hidden" : ""}>
+            ${step.ending ? "Завершить пролог" : "Далі"}
+          </button>
         </div>
-
-
-
-        <button
-        class="game-button"
-        onclick="nextStep()">
-
-            Далі
-
-        </button>
-
-
-
-    </div>
-
-
+      </main>
     `;
 
+    const bg = document.getElementById("background");
+    bg.className = "background-show";
+    if (step.visual === "morning-room") {
+        bg.classList.add("background-morning-room");
+        bg.style.backgroundImage = "none";
+    } else {
+        bg.style.backgroundImage = step.background ? `url("${step.background}")` : "none";
+    }
+    if (step.camera === "close") bg.classList.add("camera-close");
+    if (step.camera === "far") bg.classList.add("camera-far");
+    if (step.visual === "whiteout") bg.classList.add("background-whiteout");
 
+    const dialogue = document.getElementById("dialogue");
+    typeText(step.text || "", dialogue);
 
-    const bg =
-    document.getElementById("background");
-
-
-
-    bg.classList.remove(
-
-        "background-hide",
-
-        "background-show",
-
-        "camera-close",
-
-        "camera-far"
-
-    );
-
-
-
-    bg.classList.add(
-        "background-hide"
-    );
-
-
-
-    setTimeout(()=>{
-
-
-        bg.style.backgroundImage =
-
-        `url("${step.background}")`;
-
-
-
-        if(step.camera === "close"){
-
-
-            bg.classList.add(
-                "camera-close"
-            );
-
-
-        }
-
-
-
-        if(step.camera === "far"){
-
-
-            bg.classList.add(
-                "camera-far"
-            );
-
-
-        }
-
-
-
-        bg.classList.remove(
-            "background-hide"
-        );
-
-
-        bg.classList.add(
-            "background-show"
-        );
-
-
-
-    },400);
-
-
-
-    if(currentStep === 0){
-
-
-    setTimeout(()=>{
-
-        typeText(step.text);
-
-    },1800);
-
-
+    if (isChoice) {
+        const list = document.getElementById("choice-list");
+        step.choices.forEach((choice, index) => {
+            const button = document.createElement("button");
+            button.className = "choice-button";
+            button.type = "button";
+            button.textContent = choice.label;
+            button.addEventListener("click", () => chooseOption(index));
+            list.appendChild(button);
+        });
+    }
 }
 
-else{
-
-
-    typeText(step.text);
-
-
-}
-
-
-}
-
-
-
-
-
-// =========================
-// TEXT TYPING
-// =========================
-
-function typeText(text){
-
-
-    const box =
-    document.getElementById("dialogue");
-
-
-
-    box.innerHTML = "";
-
-
-
+function typeText(value, target) {
+    target.textContent = "";
+    const text = String(value);
     let index = 0;
-
-
-
     typing = true;
-
-
-
-    typingTimer = setInterval(()=>{
-
-
-        box.innerHTML += text[index];
-
-
-        index++;
-
-
-
-        if(index >= text.length){
-
-
+    const speed = Math.max(12, 48 - ((Number(settings?.textSpeed) || 5) * 4));
+    typingTimer = setInterval(() => {
+        target.textContent += text[index] || "";
+        index += 1;
+        if (index >= text.length) {
             clearInterval(typingTimer);
-
-
             typing = false;
-
-
         }
-
-
-
-    },35);
-
-
-
+    }, speed);
 }
 
+function revealCurrentText() {
+    clearInterval(typingTimer);
+    const target = document.getElementById("dialogue");
+    if (target && currentScene?.steps[currentStep]) {
+        target.textContent = currentScene.steps[currentStep].text || "";
+    }
+    typing = false;
+}
 
+function chooseOption(index) {
+    const step = currentScene?.steps[currentStep];
+    const choice = step?.choices?.[index];
+    if (!choice) return;
 
+    if (!player.traits) player.traits = {};
+    if (choice.stat) {
+        player.traits[choice.stat] = (player.traits[choice.stat] || 0) + 1;
+    }
+    if (typeof savePlayer === "function") savePlayer();
 
+    currentScene.steps[currentStep] = {
+        name: true,
+        text: choice.reply,
+        camera: "close",
+        background: step.background,
+        visual: step.visual,
+        afterChoice: true
+    };
+    showStep();
+}
 
-// =========================
-// NEXT BUTTON
-// =========================
-
-function nextStep(){
-
-
-
-    if(typing){
-
-
-        clearInterval(typingTimer);
-
-
-
-        document.getElementById("dialogue").innerHTML =
-
-        currentScene.steps[currentStep].text;
-
-
-
-        typing = false;
-
-
+function nextStep() {
+    if (typing) {
+        revealCurrentText();
         return;
-
-
     }
 
+    const step = currentScene?.steps[currentStep];
+    if (step?.choices?.length) return;
 
-
-    currentStep++;
-
-
-
-    if(currentStep < currentScene.steps.length){
-
-
-        showStep();
-
-
-    }
-
-    else{
-
-
+    if (step?.ending) {
         stopSceneAudio();
-
-
         showMenu();
-
-
+        return;
     }
 
+    currentStep += 1;
+    if (currentStep < currentScene.steps.length) {
+        showStep();
+        return;
+    }
 
-}
-
-
-
-
-
-// =========================
-// AUDIO SYSTEM
-// =========================
-
-function playSceneAudio(sceneName){
-
+    const next = {
+        scene1: "scene2",
+        scene2: "scene3",
+        scene3: "scene4"
+    }[currentSceneName];
 
     stopSceneAudio();
-
-
-
-    if(sceneName === "scene1"){
-
-
-
-        // музика
-
-        sceneMusic = new Audio(
-
-            "assets/music/scene1.mp3"
-
-        );
-
-
-        sceneMusic.loop = true;
-
-
-        sceneMusic.volume = 0.7;
-
-
-
-        // звук міста
-
-        citySound = new Audio(
-
-            "assets/sounds/city.mp3"
-
-        );
-
-
-        citySound.loop = true;
-
-
-        citySound.volume = 0.25;
-
-
-
-        sceneMusic.play()
-
-        .then(()=>{
-
-            console.log(
-                "Музика сцени запущена"
-            );
-
-        })
-
-        .catch(error=>{
-
-            console.log(
-                "Музика заблокована браузером",
-                error
-            );
-
-        });
-
-
-
-        citySound.play()
-
-        .then(()=>{
-
-            console.log(
-                "Звук міста запущений"
-            );
-
-        })
-
-        .catch(error=>{
-
-            console.log(
-                "Звук міста заблокований",
-                error
-            );
-
-        });
-
-
-
-    }
-
-
+    if (next && scenes[next]) startScene(next);
+    else showMenu();
 }
 
+function playSceneAudio(sceneName) {
+    stopSceneAudio();
+    if (sceneName !== "scene1") return;
 
+    sceneMusic = new Audio("assets/music/scene1.mp3");
+    sceneMusic.loop = true;
+    sceneMusic.volume = (Number(settings?.music ?? 70) / 100) * 0.7;
 
+    citySound = new Audio("assets/sounds/city.mp3");
+    citySound.loop = true;
+    citySound.volume = (Number(settings?.sound ?? 80) / 100) * 0.25;
 
-// =========================
-// STOP AUDIO
-// =========================
+    sceneMusic.play().catch(error => console.info("Музика недоступна:", error));
+    citySound.play().catch(error => console.info("Звук міста недоступний:", error));
+}
 
-function stopSceneAudio(){
+function stopSceneAudio() {
+    [sceneMusic, citySound].forEach(audio => {
+        if (!audio) return;
+        audio.pause();
+        audio.currentTime = 0;
+    });
+    sceneMusic = null;
+    citySound = null;
+}
 
-
-
-    if(sceneMusic){
-
-
-        sceneMusic.pause();
-
-
-        sceneMusic.currentTime = 0;
-
-
-    }
-
-
-
-    if(citySound){
-
-
-        citySound.pause();
-
-
-        citySound.currentTime = 0;
-
-
-    }
-
-
-
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
 }

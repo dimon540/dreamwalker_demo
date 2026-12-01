@@ -667,3 +667,94 @@ button {
     filter:brightness(1.2);
 
 }
+
+
+/* DREAMWALKER — identity and personality creation */
+.name-screen, .personality-screen {
+  min-height:100vh; height:auto; overflow-y:auto; padding:34px 18px;
+  box-sizing:border-box; background:
+    radial-gradient(ellipse at 50% 12%,rgba(123,105,211,.30),transparent 46%),
+    radial-gradient(ellipse at 85% 85%,rgba(91,65,145,.20),transparent 38%),
+    linear-gradient(145deg,#111326,#090a16 72%);
+}
+.name-screen::before,.personality-screen::before {
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 82% 12%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 68% 74%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 25% 82%,#fff 99%,transparent);
+  background-size:230px 190px;
+}
+.identity-panel,.personality-panel {
+  position:relative; z-index:2; width:min(100%,650px); box-sizing:border-box;
+  margin:auto; padding:clamp(26px,5vw,54px);
+  color:#f7f5ff; text-align:center;
+  background:linear-gradient(145deg,rgba(30,31,59,.88),rgba(13,15,31,.91));
+  border:1px solid rgba(211,197,255,.24); border-radius:24px;
+  box-shadow:0 24px 90px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+}
+.identity-kicker { color:#c5b6ff; font-size:11px; letter-spacing:3px; font-weight:700; }
+.identity-panel h1,.personality-panel h1 {
+  margin:18px 0 14px; color:#fff; font-size:clamp(27px,5vw,42px);
+  line-height:1.18; letter-spacing:-.7px; text-shadow:0 0 28px rgba(173,147,255,.22);
+}
+.identity-description { max-width:500px; margin:0 auto 18px; color:rgba(235,231,255,.72); line-height:1.7; font-size:15px; }
+.identity-label { display:block; margin:28px 0 10px; color:#dcd5f5; font-size:13px; text-align:left; }
+.name-screen .name-input {
+  width:100%; box-sizing:border-box; margin:0 0 18px; padding:16px 18px;
+  color:#fff; background:rgba(255,255,255,.07); border:1px solid rgba(218,207,255,.32);
+  border-radius:12px; font:inherit; font-size:18px; text-align:left; outline:none;
+}
+.name-screen .name-input:focus { border-color:#c7aaff; box-shadow:0 0 0 3px rgba(164,128,255,.13); }
+.identity-primary {
+  display:flex; align-items:center; justify-content:center; gap:24px;
+  width:100%; min-height:54px; margin-top:18px; padding:13px 20px;
+  color:#151126; background:linear-gradient(110deg,#e8dfff,#bba5ff 55%,#d9c7ff);
+  border:0; border-radius:12px; font-size:16px; font-weight:750; cursor:pointer;
+  box-shadow:0 8px 28px rgba(153,120,255,.22); transition:transform .2s,filter .2s;
+}
+.identity-primary:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.identity-primary span { font-size:21px; }
+.identity-back {
+  display:block; margin:16px auto 0; padding:9px 14px; color:rgba(229,222,255,.65);
+  background:transparent; border:0; font:inherit; font-size:13px; cursor:pointer;
+}
+.identity-back:hover { color:#fff; }
+.identity-orbit {
+  display:grid; place-items:center; width:66px; height:66px; margin:20px auto;
+  color:#e4d6ff; font-size:30px; border:1px solid rgba(219,201,255,.48);
+  border-radius:50%; box-shadow:0 0 36px rgba(175,145,255,.18),inset 0 0 24px rgba(175,145,255,.12);
+}
+.personality-panel { width:min(100%,760px); text-align:left; }
+.personality-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.personality-count { color:#d9ccff; font-variant-numeric:tabular-nums; font-size:13px; }
+.personality-progress { height:3px; margin:17px 0 32px; overflow:hidden; background:rgba(255,255,255,.10); border-radius:5px; }
+.personality-progress span { display:block; height:100%; background:linear-gradient(90deg,#a88cff,#f0dfff); box-shadow:0 0 14px #bca4ff; transition:width .35s ease; }
+.personality-step-label { margin-bottom:12px; font-size:10px; }
+.personality-panel h1 { max-width:650px; font-size:clamp(24px,4.2vw,34px); }
+.personality-panel .identity-description { margin:0 0 23px; text-align:left; }
+.personality-answers { display:flex; flex-direction:column; gap:10px; }
+.personality-answer {
+  display:grid; grid-template-columns:34px 1fr 20px; align-items:center; gap:13px;
+  width:100%; padding:16px; color:#f3efff; text-align:left; line-height:1.5;
+  background:rgba(255,255,255,.045); border:1px solid rgba(208,194,255,.17);
+  border-radius:12px; font:inherit; cursor:pointer; transition:all .2s ease;
+}
+.personality-answer:hover,.personality-answer:focus-visible {
+  background:rgba(145,117,216,.17); border-color:rgba(211,190,255,.65);
+  transform:translateX(3px); outline:none;
+}
+.answer-index { color:#a996d7; font-size:11px; letter-spacing:1px; }
+.answer-arrow { color:#cdbaff; opacity:.65; text-align:right; }
+.personality-result-panel { width:min(100%,700px); }
+.personality-traits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:25px 0; text-align:left; }
+.trait-card { padding:14px; background:rgba(255,255,255,.055); border:1px solid rgba(211,197,255,.15); border-radius:12px; }
+.trait-card span { color:#d8c8ff; font-size:13px; font-weight:700; }
+.trait-card p { margin:8px 0 0; color:rgba(239,235,255,.68); font-size:12px; line-height:1.55; }
+@media(max-width:600px) {
+  .identity-panel,.personality-panel { padding:25px 19px; border-radius:18px; }
+  .personality-traits { grid-template-columns:1fr; }
+  .trait-card { padding:12px 14px; }
+  .personality-answer { grid-template-columns:25px 1fr 15px; gap:9px; padding:14px 12px; font-size:14px; }
+}

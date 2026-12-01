@@ -28,6 +28,7 @@ function showStep() {
     typing = false;
 
     const step = currentScene.steps[currentStep];
+    saveGameProgress();
     updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length);
     playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length);
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
@@ -36,15 +37,20 @@ function showStep() {
       <main class="screen screen-intro">
         <div class="screen">
           <div id="background" class="background-show"></div>
+          <div class="scene-vignette"></div>
+          <div class="scene-topbar"><div class="scene-brand"><span>✦</span> DREAMWALKER</div><div class="scene-progress"><span style="width:${Math.round(((currentStep + 1) / currentScene.steps.length) * 100)}%"></span></div><button class="scene-pause" type="button" onclick="togglePause()" aria-label="Пауза">Ⅱ</button></div>
           <div id="dialogue-box">
-            ${step.name === true ? `<div class="speaker">${escapeHtml(player.name)}</div>` : ""}
+            <div class="dialogue-topline"><span class="dialogue-chapter">${escapeHtml(currentScene.title || "DREAMWALKER")}</span><span class="dialogue-counter">${String(currentStep + 1).padStart(2,"0")} / ${String(currentScene.steps.length).padStart(2,"0")}</span></div>
+            ${step.name === true ? `<div class="speaker"><span class="speaker-orbit">✦</span>${escapeHtml(player.name || "Єва")}</div>` : `<div class="speaker narrator"><span class="speaker-orbit">✧</span>Оповідач</div>`}
             <div id="dialogue" aria-live="polite"></div>
             <div id="choice-list" class="choice-list"></div>
+            <div class="dialogue-hint" id="dialogue-hint">${isChoice ? "ОБЕРИ СВІЙ ШЛЯХ" : "НАТИСНИ, ЩОБ ПРОДОВЖИТИ"}</div>
           </div>
           <button id="next-button" class="game-button" onclick="nextStep()" ${isChoice ? "hidden" : ""}>
             ${step.ending ? "Завершить пролог" : "Далі"}
           </button>
         </div>
+        <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
       </main>
     `;
 
@@ -362,3 +368,9 @@ function playDreamSceneAudio(sceneName, stepIndex, totalSteps) {
 
     stopDreamLayers();
 }
+
+function saveGameProgress(){if(!currentScene||!settings?.autosave)return;try{localStorage.setItem("dreamwalkerProgress",JSON.stringify({sceneName:currentSceneName,step:currentStep,sceneData:currentScene,player:player,updatedAt:Date.now()}));}catch(e){console.warn("Не вдалося зберегти прогрес",e);}}
+function resumeGame(){let d=null;try{d=JSON.parse(localStorage.getItem("dreamwalkerProgress")||"null");}catch(e){}if(!d?.sceneData?.steps?.length){newGame();return;}if(d.player){player=d.player;savePlayer();}currentSceneName=d.sceneName;currentScene=d.sceneData;currentStep=Math.max(0,Math.min(Number(d.step)||0,currentScene.steps.length-1));playSceneAudio(currentSceneName);showStep();}
+function togglePause(force){const layer=document.getElementById("pause-layer");if(!layer)return;const open=typeof force==="boolean"?force:layer.hidden;layer.hidden=!open;if(open){clearInterval(typingTimer);typing=false;revealCurrentText();}}
+function exitToMenu(){saveGameProgress();stopSceneAudio();showMenu();}
+document.addEventListener("keydown",e=>{if(!document.querySelector(".screen"))return;if(e.key==="Escape"){e.preventDefault();togglePause();}else if((e.key===" "||e.key==="Enter")&&!e.repeat&&e.target?.tagName!=="BUTTON"&&document.getElementById("pause-layer")?.hidden!==false){e.preventDefault();nextStep();}});

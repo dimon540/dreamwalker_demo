@@ -28,6 +28,7 @@ function showStep() {
     typing = false;
 
     const step = currentScene.steps[currentStep];
+    updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length);
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
 
     app.innerHTML = `
@@ -148,25 +149,48 @@ function nextStep() {
         scene3: "scene4"
     }[currentSceneName];
 
-    stopSceneAudio();
     if (next && scenes[next]) startScene(next);
     else showMenu();
 }
 
 function playSceneAudio(sceneName) {
+    // Keep the city ambience and music alive across scene 1 -> scene 2.
+    if (sceneName === "scene1") {
+        stopSceneAudio();
+
+        sceneMusic = new Audio("assets/music/scene1.mp3");
+        sceneMusic.loop = true;
+        sceneMusic.volume = (Number(settings.music ?? 70) / 100) * 0.7;
+
+        citySound = new Audio("assets/sounds/city.mp3");
+        citySound.loop = true;
+        citySound.volume = (Number(settings.sound ?? 80) / 100) * 0.25;
+
+        sceneMusic.play().catch(error => console.info("Музика недоступна:", error));
+        citySound.play().catch(error => console.info("Звук міста недоступний:", error));
+        return;
+    }
+
+    if (sceneName === "scene2") {
+        // Do not restart audio at the transition; fade it during this scene.
+        updateSceneAudio(sceneName, 0, scenes.scene2.steps.length);
+        return;
+    }
+
+    // Scene 3 intentionally becomes silent as the dream city disappears.
     stopSceneAudio();
-    if (sceneName !== "scene1") return;
+}
 
-    sceneMusic = new Audio("assets/music/scene1.mp3");
-    sceneMusic.loop = true;
-    sceneMusic.volume = (Number(settings?.music ?? 70) / 100) * 0.7;
+function updateSceneAudio(sceneName, stepIndex, totalSteps) {
+    if (sceneName !== "scene2" || !citySound) return;
 
-    citySound = new Audio("assets/sounds/city.mp3");
-    citySound.loop = true;
-    citySound.volume = (Number(settings?.sound ?? 80) / 100) * 0.25;
+    const progress = totalSteps > 1 ? stepIndex / (totalSteps - 1) : 1;
+    const fade = Math.max(0, 1 - progress);
+    citySound.volume = (Number(settings.sound ?? 80) / 100) * 0.25 * fade;
 
-    sceneMusic.play().catch(error => console.info("Музика недоступна:", error));
-    citySound.play().catch(error => console.info("Звук міста недоступний:", error));
+    if (sceneMusic) {
+        sceneMusic.volume = (Number(settings.music ?? 70) / 100) * 0.7 * (1 - progress * 0.75);
+    }
 }
 
 function stopSceneAudio() {

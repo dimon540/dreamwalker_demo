@@ -1,10 +1,10 @@
 /* DREAMWALKER — cinematic in-game interface */
 .screen{position:relative;width:100%;height:100vh;min-height:500px;overflow:hidden;isolation:isolate;color:#f8f5ff;background:#090a15;animation:sceneFade .8s ease both}
 .screen>.screen{position:absolute;inset:0;z-index:0}
-#background{position:absolute;inset:0;z-index:-3;width:100%;height:100%;background-size:cover;background-position:center;transform:scale(1.025);animation:cameraMove 22s ease-in-out infinite alternate;transition:opacity 1s ease,transform 1.4s ease,filter 1s ease}
+#background{position:absolute;inset:0;z-index:0;width:100%;height:100%;background-size:cover;background-position:center;transform:scale(1.025);animation:cameraMove 22s ease-in-out infinite alternate;transition:opacity 1s ease,transform 1.4s ease,filter 1s ease}
 .background-hide{opacity:0;transform:scale(1.07)}.background-show{opacity:1}
 .camera-close{animation:cameraClose 18s ease-in-out infinite alternate}.camera-far{animation:cameraFar 22s ease-in-out infinite alternate}
-.scene-vignette{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,18,.34),transparent 27%,transparent 47%,rgba(5,6,15,.38)),radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(5,6,15,.26) 100%)}
+.scene-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,18,.34),transparent 27%,transparent 47%,rgba(5,6,15,.38)),radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(5,6,15,.26) 100%)}
 .scene-topbar{position:absolute;z-index:8;top:0;left:0;right:0;height:66px;padding:0 34px;display:flex;align-items:center;gap:22px;background:linear-gradient(180deg,rgba(8,9,22,.54),transparent)}
 .scene-brand{color:rgba(245,240,255,.78);font-size:10px;font-weight:800;letter-spacing:3px;white-space:nowrap}.scene-brand span{color:#d2baff;margin-right:7px;font-size:15px}
 .scene-progress{height:2px;flex:1;max-width:250px;margin-left:auto;background:rgba(255,255,255,.19);overflow:hidden;border-radius:4px}.scene-progress span{display:block;height:100%;background:linear-gradient(90deg,#9f83e9,#f0d8ff);box-shadow:0 0 12px #c7aaff;transition:width .4s ease}

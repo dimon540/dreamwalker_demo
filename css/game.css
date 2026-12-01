@@ -925,3 +925,37 @@ scale(1);
 
 
 }
+
+/* Prologue scene transitions and choice UI */
+.choice-list { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+.choice-button {
+  width:min(100%, 620px); margin:0 auto; padding:14px 20px;
+  color:#f8f6ff; background:rgba(16,19,42,.78);
+  border:1px solid rgba(211,199,255,.55); border-radius:10px;
+  font:inherit; text-align:left; cursor:pointer;
+  transition:background .22s ease, border-color .22s ease, transform .22s ease;
+}
+.choice-button:hover,.choice-button:focus-visible {
+  background:rgba(81,68,132,.82); border-color:#fff; transform:translateY(-2px);
+}
+#next-button[hidden] { display:none; }
+.background-whiteout { background:#fff !important; opacity:1 !important; }
+.background-morning-room {
+  background:
+    radial-gradient(ellipse at 77% 24%, rgba(255,244,205,.95) 0 9%, transparent 31%),
+    linear-gradient(90deg, transparent 0 58%, rgba(255,231,177,.36) 58% 60%, transparent 60%),
+    linear-gradient(180deg, #b9c4d2 0%, #e8d9c4 55%, #8c796e 100%) !important;
+  position:relative; overflow:hidden;
+}
+.background-morning-room::before {
+  content:""; position:absolute; right:7%; top:8%; width:27%; height:49%;
+  border:12px solid rgba(238,232,221,.9);
+  background:linear-gradient(135deg,rgba(255,250,225,.9),rgba(247,206,142,.45));
+  box-shadow:0 0 80px rgba(255,223,157,.55);
+}
+.background-morning-room::after {
+  content:""; position:absolute; left:8%; bottom:0; width:57%; height:35%;
+  border-radius:48% 48% 0 0;
+  background:linear-gradient(180deg,#8d7c82,#554e5d);
+  box-shadow:0 -24px 0 -8px rgba(232,220,207,.8);
+}

@@ -59,77 +59,12 @@ function saveSettings(){
 // =========================
 
 function showMenu(){
-
 app.innerHTML = `
-
-<div class="menu">
-
-
-<h1 class="logo">
-DREAMWALKER
-</h1>
-
-
-
-<div class="menu-buttons">
-
-
-<button onclick="newGame()">
-Нова гра
-</button>
-
-
-
-<button onclick="continueGame()">
-Продовжити
-</button>
-
-
-
-<button onclick="showChapters()">
-Розділи
-</button>
-
-
-
-<button onclick="showSaves()">
-Збереження
-</button>
-
-
-
-<button onclick="showSettings()">
-Налаштування
-</button>
-
-
-
-<button onclick="showGallery()">
-Галерея
-</button>
-
-
-
-<button onclick="showAbout()">
-Про гру
-</button>
-
-
-
-</div>
-
-
-</div>
-
-`;
-
+<main class="menu menu-home"><div class="menu-atmosphere"></div><div class="menu-topbar"><span class="brand-mark">✦</span><span>DREAMWALKER</span><span class="topbar-edition">VISUAL NOVEL · 2026</span></div>
+<section class="home-layout"><div class="home-copy"><p class="eyebrow">ІСТОРІЯ, ЯКА ПОЧИНАЄТЬСЯ З ТЕБЕ</p><h1 class="hero-title">DREAM<span>WALKER</span></h1><div class="hero-rule"><i></i></div><p class="hero-description">У кожної мрії є своя ціна.<br>У кожного шляху — свій початок.</p><div class="hero-meta"><span>✧</span> ЗНАЙДИ СВІЙ ШЛЯХ <span>·</span> СТВОРИ СВОЮ ІСТОРІЮ</div></div>
+<nav class="main-navigation" aria-label="Головне меню"><button class="nav-primary" onclick="newGame()"><span class="nav-icon">✦</span><span><b>Нова гра</b><small>Почати свою історію</small></span><i>↗</i></button><button onclick="continueGame()"><span class="nav-icon">◷</span><span><b>Продовжити</b><small>Повернутися до історії</small></span><i>↗</i></button><button onclick="showChapters()"><span class="nav-icon">▤</span><span><b>Розділи</b><small>Історія та епізоди</small></span><i>↗</i></button><button onclick="showSaves()"><span class="nav-icon">◇</span><span><b>Збереження</b><small>Твої точки повернення</small></span><i>↗</i></button><button onclick="showSettings()"><span class="nav-icon">⚙</span><span><b>Налаштування</b><small>Налаштуй свій досвід</small></span><i>↗</i></button><div class="nav-secondary"><button onclick="showGallery()">Галерея</button><span>·</span><button onclick="showAbout()">Про гру</button></div></nav></section>
+<footer class="menu-footer"><span>© DREAMWALKER</span><span>МРІЇ НЕ МАЮТЬ ЄДИНОГО МАРШРУТУ</span><span>UKR / ENG</span></footer></main>`;
 }
-
-
-
-// =========================
-// NEW GAME
-// =========================
 
 function newGame(){
     showNameCreate();
@@ -343,340 +278,26 @@ function showPersonalityResult(){
 // =========================
 
 function continueGame(){
-
-app.innerHTML=`
-
-<div class="menu">
-
-
-<h1 class="logo">
-Продовжити
-</h1>
-
-
-<div class="menu-buttons">
-
-<p>
-Збережень поки немає
-</p>
-
-
-<button onclick="showMenu()">
-← Назад
-</button>
-
-
-</div>
-
-
-</div>
-
-`;
-
+app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content"><p class="eyebrow">ТВОЯ ІСТОРІЯ</p><h1 class="section-title">Продовжити</h1><p class="section-lead">Тут з'явиться твій останній момент у DREAMWALKER.</p><div class="empty-state"><div class="empty-symbol">◷</div><h2>Історія ще не почалася</h2><p>Створи нову гру, і ми збережемо місце, де ти зупинилася.</p><button class="panel-primary" onclick="newGame()">Почати нову історію <span>→</span></button></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>ТВОЯ ІСТОРІЯ ЧЕКАЄ</span></footer></main>`;
 }
-
-
-
-// =========================
-// CHAPTERS
-// =========================
 
 function showChapters(){
-
-app.innerHTML=`
-
-<div class="menu">
-
-
-<h1 class="logo">
-Розділи
-</h1>
-
-
-
-<div class="chapters-panel">
-
-
-
-<div class="chapter-card">
-
-
-<h2>
-🌙 Пролог
-</h2>
-
-
-<p>
-Незнайоме місто
-</p>
-
-
-<button onclick="newGame()">
-▶ Почати
-</button>
-
-
-</div>
-
-
-
-<div class="chapter-card locked">
-
-<h2>
-🔒 Розділ 1
-</h2>
-
-
-<p>
-Завершіть пролог
-</p>
-
-
-</div>
-
-
-
-<div class="chapter-card locked">
-
-<h2>
-🔒 Розділ 2
-</h2>
-
-
-<p>
-Недоступно
-</p>
-
-
-</div>
-
-
-
-<div class="chapter-card locked">
-
-<h2>
-🔒 Розділ 3
-</h2>
-
-
-<p>
-Недоступно
-</p>
-
-
-</div>
-
-
-
-<button onclick="showMenu()">
-← Назад
-</button>
-
-
-
-</div>
-
-
-</div>
-
-`;
-
+app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content"><p class="eyebrow">ШЛЯХ ГЕРОЇНІ</p><h1 class="section-title">Розділи</h1><p class="section-lead">Кожна глава — ще один крок до себе.</p><div class="chapter-grid"><article class="chapter-feature"><div class="chapter-art"><span>01</span><i>✧</i></div><div class="chapter-info"><p class="eyebrow">ПРОЛОГ · ДОСТУПНО</p><h2>Незнайоме місто</h2><p>Іноді все починається з місця, де ти ніколи не була.</p><button class="panel-primary" onclick="newGame()">Розпочати пролог <span>→</span></button></div></article><article class="chapter-locked"><span class="lock-mark">Ⅱ</span><div><p class="eyebrow">РОЗДІЛ 01</p><h2>Нова глава</h2><p>Спершу заверши пролог.</p></div><span class="lock-label">СКОРО</span></article><article class="chapter-locked"><span class="lock-mark">Ⅲ</span><div><p class="eyebrow">РОЗДІЛ 02</p><h2>Нова глава</h2><p>Твоя історія ще пишеться.</p></div><span class="lock-label">СКОРО</span></article></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>РОЗДІЛИ ІСТОРІЇ</span></footer></main>`;
 }
-
-
-
-// =========================
-// SAVES
-// =========================
 
 function showSaves(){
-
-app.innerHTML=`
-
-<div class="menu">
-
-
-<h1 class="logo">
-Збереження
-</h1>
-
-
-
-<div class="menu-buttons">
-
-
-<p>
-Слотів поки немає
-</p>
-
-
-
-<button onclick="showMenu()">
-← Назад
-</button>
-
-
-
-</div>
-
-
-</div>
-
-`;
-
+app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content"><p class="eyebrow">ТВОЇ МОМЕНТИ</p><h1 class="section-title">Збереження</h1><p class="section-lead">Збережені моменти твоєї історії будуть зібрані тут.</p><div class="empty-state"><div class="empty-symbol">◇</div><h2>Поки що тут тихо</h2><p>Почни пригоду — і важливі моменти з'являться у цьому просторі.</p><button class="panel-primary" onclick="newGame()">Створити історію <span>→</span></button></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>ЗБЕРІГАЙ ВАЖЛИВЕ</span></footer></main>`;
 }
-
-
-
-// =========================
-// SETTINGS
-// =========================
 
 function showSettings(){
-
-
-app.innerHTML=`
-
-<div class="menu">
-
-
-<h1 class="logo">
-Налаштування
-</h1>
-
-
-
-<div class="settings-panel">
-
-
-<label id="musicLabel">
-🎵 Музика: ${settings.music}%
-</label>
-
-
-<input 
-id="music"
-type="range"
-min="0"
-max="100"
-value="${settings.music}"
->
-
-
-
-<label id="soundLabel">
-🔊 Звуки: ${settings.sound}%
-</label>
-
-
-<input 
-id="sound"
-type="range"
-min="0"
-max="100"
-value="${settings.sound}"
->
-
-
-
-<label id="textLabel">
-💬 Швидкість тексту: ${settings.textSpeed}
-</label>
-
-
-<input 
-id="textSpeed"
-type="range"
-min="1"
-max="10"
-value="${settings.textSpeed}"
->
-
-
-
-<label>
-🌐 Мова
-</label>
-
-
-<select id="language">
-
-<option>
-Українська
-</option>
-
-<option>
-English
-</option>
-
-</select>
-
-
-
-<label class="checkbox">
-
-<input 
-type="checkbox"
-id="autosave"
-${settings.autosave ? "checked":""}
->
-
-Автозбереження
-
-</label>
-
-
-
-<button onclick="applySettings()">
-Зберегти
-</button>
-
-
-
-<button onclick="showMenu()">
-← Назад
-</button>
-
-
-
-</div>
-
-
-</div>
-
-`;
-
-
-
-document.getElementById("music").oninput=function(){
-
-document.getElementById("musicLabel").innerHTML =
-"🎵 Музика: "+this.value+"%";
-
-};
-
-
-
-document.getElementById("sound").oninput=function(){
-
-document.getElementById("soundLabel").innerHTML =
-"🔊 Звуки: "+this.value+"%";
-
-};
-
-
-
-document.getElementById("textSpeed").oninput=function(){
-
-document.getElementById("textLabel").innerHTML =
-"💬 Швидкість тексту: "+this.value;
-
-};
-
-
+app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content"><p class="eyebrow">ТВОЄ СЕРЕДОВИЩЕ</p><h1 class="section-title">Налаштування</h1><p class="section-lead">Зроби подорож комфортною для себе.</p><div class="settings-card">
+<div class="setting-row"><div><b>Музика</b><small>Гучність музичного супроводу</small></div><strong id="musicLabel">${settings.music}%</strong><input id="music" type="range" min="0" max="100" value="${settings.music}"></div>
+<div class="setting-row"><div><b>Звуки</b><small>Атмосфера та звукові ефекти</small></div><strong id="soundLabel">${settings.sound}%</strong><input id="sound" type="range" min="0" max="100" value="${settings.sound}"></div>
+<div class="setting-row"><div><b>Швидкість тексту</b><small>Темп появи діалогів</small></div><strong id="textLabel">${settings.textSpeed}/10</strong><input id="textSpeed" type="range" min="1" max="10" value="${settings.textSpeed}"></div>
+<div class="setting-row setting-select-row"><div><b>Мова</b><small>Мова інтерфейсу</small></div><select id="language"><option ${settings.language==="Українська"?"selected":""}>Українська</option><option ${settings.language==="English"?"selected":""}>English</option></select></div>
+<label class="setting-toggle"><span><b>Автозбереження</b><small>Зберігати прогрес автоматично</small></span><input type="checkbox" id="autosave" ${settings.autosave?"checked":""}><i></i></label><div class="settings-actions"><button class="panel-primary" onclick="applySettings()">Зберегти зміни <span>→</span></button><button class="panel-quiet" onclick="showMenu()">Скасувати</button></div></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>НАЛАШТУЙ СВОЮ ПОДОРОЖ</span></footer></main>`;
+document.getElementById("music").oninput=function(){document.getElementById("musicLabel").textContent=this.value+"%";};document.getElementById("sound").oninput=function(){document.getElementById("soundLabel").textContent=this.value+"%";};document.getElementById("textSpeed").oninput=function(){document.getElementById("textLabel").textContent=this.value+"/10";};
 }
-
-
 
 function applySettings(){
 
@@ -717,67 +338,12 @@ showMenu();
 // =========================
 
 function showGallery(){
-
-app.innerHTML=`
-
-<div class="menu">
-
-
-<h1 class="logo">
-Галерея
-</h1>
-
-
-<button class="game-button" onclick="showMenu()">
-← Назад
-</button>
-
-
-</div>
-
-`;
-
+app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content"><p class="eyebrow">ВІЗУАЛЬНА ПАМ'ЯТЬ</p><h1 class="section-title">Галерея</h1><p class="section-lead">Місця, образи й миті, що залишаються після історії.</p><div class="empty-state"><div class="empty-symbol">✧</div><h2>Галерея відкривається поступово</h2><p>Ілюстрації та пам'ятні моменти з'являтимуться тут у міру проходження гри.</p><button class="panel-quiet" onclick="showMenu()">Повернутися</button></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>МИТІ, ЩО ЗАЛИШАЮТЬСЯ</span></footer></main>`;
 }
-
-
-
-// =========================
-// ABOUT
-// =========================
 
 function showAbout(){
-
-app.innerHTML=`
-
-<div class="menu">
-
-
-<h1 class="logo">
-DREAMWALKER
-</h1>
-
-
-
-<p>
-Візуальна новела про мрії,
-страхи та шлях до мети.
-</p>
-
-
-
-<button class="game-button" onclick="showMenu()">
-← Назад
-</button>
-
-
-
-</div>
-
-`;
-
+app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content about-content"><p class="eyebrow">ПРО ПРОЄКТ</p><h1 class="section-title">DREAMWALKER</h1><div class="about-divider">✦</div><p class="about-quote">«Іноді найважчий шлях — це шлях до себе».</p><p class="section-lead">Інтерактивна історія про мрії, музику, дорослішання та вибір власного шляху. Тут немає єдиної правильної відповіді — є лише рішення, які поступово створюють твою історію.</p><div class="about-signature">A STORY ABOUT FINDING YOURSELF</div><button class="panel-quiet" onclick="showMenu()">Повернутися до меню</button></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>ЗНАЙДИ СВІЙ ШЛЯХ</span></footer></main>`;
 }
-
-
 
 // START
 

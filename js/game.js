@@ -8,8 +8,10 @@ let typing = false;
 let typingTimer = null;
 let sceneMusic = null;
 let citySound = null;
+let sceneTransitioning = false;
 
 function startScene(sceneName) {
+    sceneTransitioning = false;
     const scene = scenes[sceneName];
     if (!scene) {
         console.error("Сцена не найдена:", sceneName);
@@ -49,7 +51,7 @@ function showStep() {
             <div id="dialogue" aria-live="polite"></div>
             <div id="choice-list" class="choice-list"></div>
             <button id="next-button" class="game-button" type="button" ${isChoice ? "hidden" : ""}>
-              ${step.ending ? "Завершити пролог" : (currentSceneName === "scene1" && currentStep === currentScene.steps.length - 1 ? "Продовжити" : "Далі")} <i>→</i>
+              ${step.ending ? "Завершити пролог" : "Далі"} <i>→</i>
             </button>
           </div>
         </div>
@@ -153,6 +155,7 @@ function chooseOption(index) {
 }
 
 function nextStep() {
+    if (sceneTransitioning) return;
     if (typing) {
         revealCurrentText();
         return;
@@ -179,8 +182,20 @@ function nextStep() {
         scene3: "scene4"
     }[currentSceneName]);
 
-    if (next && scenes[next]) startScene(next);
+    if (next && scenes[next]) transitionToScene(next);
     else showMenu();
+}
+
+function transitionToScene(nextSceneName) {
+    if (sceneTransitioning) return;
+    sceneTransitioning = true;
+    const screen = document.querySelector(".screen-intro");
+    if (!screen) {
+        startScene(nextSceneName);
+        return;
+    }
+    screen.classList.add("scene-transition-out");
+    window.setTimeout(() => startScene(nextSceneName), 720);
 }
 
 function playSceneAudio(sceneName) {

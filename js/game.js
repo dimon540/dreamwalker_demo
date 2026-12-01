@@ -24,7 +24,7 @@ function startScene(sceneName) {
         window.__dreamAlarmPlayed = false;
         window.__dreamPhonePlayed = false;
     }
-    playSceneAudio(sceneName);
+    try { playSceneAudio(sceneName); } catch (error) { console.warn("Аудіо сцени недоступне:", error); }
     showStep();
 }
 
@@ -35,8 +35,8 @@ function showStep() {
 
     const step = currentScene.steps[currentStep];
     saveGameProgress();
-    updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length);
-    playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length);
+    try { updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Не вдалося оновити аудіо:", error); }
+    try { playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Аудіоефекти сцени недоступні:", error); }
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
 
     app.innerHTML = `
@@ -188,14 +188,32 @@ function nextStep() {
 
 function transitionToScene(nextSceneName) {
     if (sceneTransitioning) return;
+    const targetScene = scenes[nextSceneName];
+    if (!targetScene || !Array.isArray(targetScene.steps) || !targetScene.steps.length) {
+        console.error("Не вдалося відкрити наступну сцену:", nextSceneName);
+        sceneTransitioning = false;
+        showMenu();
+        return;
+    }
+
     sceneTransitioning = true;
     const screen = document.querySelector(".screen-intro");
     if (!screen) {
         startScene(nextSceneName);
         return;
     }
+
     screen.classList.add("scene-transition-out");
-    window.setTimeout(() => startScene(nextSceneName), 720);
+    // Keep the transition short, then replace the old scene with the next one.
+    setTimeout(() => {
+        try {
+            startScene(nextSceneName);
+        } catch (error) {
+            console.error("Помилка переходу між сценами:", error);
+            sceneTransitioning = false;
+            showMenu();
+        }
+    }, 650);
 }
 
 function playSceneAudio(sceneName) {

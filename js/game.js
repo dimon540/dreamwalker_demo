@@ -52,6 +52,7 @@ function showStep() {
     const step = currentScene.steps[currentStep];
     saveGameProgress();
     try { updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Не вдалося оновити аудіо:", error); }
+    try { updateChapterAudio(currentSceneName, step); } catch (error) { console.warn("Не вдалося оновити аудіо глави:", error); }
     try { playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Аудіоефекти сцени недоступні:", error); }
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
     const progressPercent = getStoryProgressPercent();
@@ -558,3 +559,98 @@ function resumeGame(){let d=null;try{d=JSON.parse(localStorage.getItem("dreamwal
 function togglePause(force){const layer=document.getElementById("pause-layer");if(!layer)return;const open=typeof force==="boolean"?force:layer.hidden;layer.hidden=!open;if(open){clearInterval(typingTimer);typing=false;revealCurrentText();}}
 function exitToMenu(){saveGameProgress(true);stopSceneAudio();showMenu();}
 document.addEventListener("keydown",e=>{if(!document.querySelector(".screen"))return;if(e.key==="Escape"){e.preventDefault();togglePause();}else if((e.key===" "||e.key==="Enter")&&!e.repeat&&e.target?.tagName!=="BUTTON"&&document.getElementById("pause-layer")?.hidden!==false){e.preventDefault();nextStep();}});
+
+
+// Chapter 1 audio: persistent ambience beds + one-shot scene details.
+let chapterAmbience = [];
+let chapterAmbienceKey = "";
+let chapterLastVisual = "";
+let chapterOneShotKey = "";
+
+function chapterAudioVolume(kind) {
+    const value = Number(settings.sound ?? 80) / 100;
+    return Math.max(0, Math.min(1, value * (kind === "bed" ? 0.30 : 0.42)));
+}
+
+function stopChapterAudio() {
+    chapterAmbience.forEach(audio => {
+        try { audio.pause(); audio.currentTime = 0; } catch (_) {}
+    });
+    chapterAmbience = [];
+    chapterAmbienceKey = "";
+    chapterLastVisual = "";
+    chapterOneShotKey = "";
+}
+
+function playChapterOneShot(file, volume = 0.45) {
+    if (!file) return;
+    const audio = new Audio("assets/sounds/" + file);
+    audio.volume = chapterAudioVolume("fx") * (volume / 0.45);
+    audio.play().catch(error => console.info("Ефект недоступний:", file, error));
+}
+
+function setChapterAmbience(files) {
+    const key = files.join("|");
+    if (key === chapterAmbienceKey) return;
+    chapterAmbience.forEach(audio => {
+        try { audio.pause(); audio.currentTime = 0; } catch (_) {}
+    });
+    chapterAmbience = [];
+    chapterAmbienceKey = key;
+    files.forEach((file, index) => {
+        const audio = new Audio("assets/music/" + file);
+        audio.loop = true;
+        audio.volume = chapterAudioVolume("bed") * (index === 0 ? 1 : 0.58);
+        chapterAmbience.push(audio);
+        audio.play().catch(error => console.info("Атмосфера недоступна:", file, error));
+    });
+}
+
+function updateChapterAudio(sceneName, step) {
+    if (!sceneName || !sceneName.startsWith("chapter1")) {
+        if (chapterAmbience.length) stopChapterAudio();
+        return;
+    }
+
+    const visual = step.visual || "";
+    const ambienceByVisual = {
+        "chapter-room": [],
+        "chapter-packing": [],
+        "chapter-travel": ["train_ambience.mp3", "train_rail.mp3"],
+        "chapter-station": ["station_ambience.mp3", "crowd_murmur.mp3"],
+        "chapter-lobby": ["lobby_ambience.mp3", "crowd_murmur.mp3"],
+        "chapter-auditorium": ["lobby_ambience.mp3", "crowd_murmur.mp3"],
+        "chapter-lounge": ["lobby_ambience.mp3", "crowd_murmur.mp3"],
+        "chapter-studio": ["studio_roomtone.mp3"],
+        "chapter-corridor": ["lobby_ambience.mp3"],
+        "chapter-night": ["night_city.mp3"],
+        "chapter-dorm": ["studio_roomtone.mp3"],
+        "chapter-dorm-lounge": ["lobby_ambience.mp3"],
+        "chapter-elevator": ["studio_roomtone.mp3"]
+    };
+
+    const beds = ambienceByVisual[visual] || [];
+    setChapterAmbience(beds);
+
+    if (visual !== chapterLastVisual) {
+        if (visual === "chapter-station") playChapterOneShot("lobby_footsteps.mp3", 0.35);
+        if (visual === "chapter-lobby") playChapterOneShot("lobby_footsteps.mp3", 0.30);
+        if (visual === "chapter-studio") playChapterOneShot("keyboard_typing.mp3", 0.28);
+        if (visual === "chapter-dorm") playChapterOneShot("phone_notification.mp3", 0.30);
+        if (visual === "chapter-dorm-lounge") playChapterOneShot("lobby_footsteps.mp3", 0.24);
+        if (visual === "chapter-elevator") playChapterOneShot("elevator_ding.mp3", 0.35);
+        chapterLastVisual = visual;
+    }
+
+    // Small phone and interface details are tied to the actual story beat,
+    // not to every dialogue line, so they never repeat while advancing text.
+    const text = String(step.text || "");
+    const cue = /телефон|повідомлен|сповіщенн|вібрує/i.test(text) ? "phone" :
+        /натискаєш|відкриваєш застосунок|відкриваєш лист/i.test(text) ? "touch" : "";
+    if (cue && cue !== chapterOneShotKey) {
+        if (cue === "phone") playChapterOneShot("phone_notification_alt.mp3", 0.30);
+        if (cue === "touch") playChapterOneShot("phone_typing.mp3", 0.22);
+    }
+    if (!cue) chapterOneShotKey = "";
+    else chapterOneShotKey = cue;
+}

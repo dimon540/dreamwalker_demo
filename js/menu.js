@@ -287,8 +287,106 @@ function showChapters(){
 app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content"><p class="eyebrow">ШЛЯХ ГЕРОЇНІ</p><h1 class="section-title">Розділи</h1><p class="section-lead">Кожна глава — ще один крок до себе.</p><div class="chapter-grid"><article class="chapter-feature"><div class="chapter-art"><span>01</span><i>✧</i></div><div class="chapter-info"><p class="eyebrow">ПРОЛОГ · ДОСТУПНО</p><h2>Незнайоме місто</h2><p>Іноді все починається з місця, де ти ніколи не була.</p><button class="panel-primary" onclick="newGame()">Розпочати пролог <span>→</span></button></div></article><article class="chapter-locked"><span class="lock-mark">Ⅱ</span><div><p class="eyebrow">РОЗДІЛ 01</p><h2>Новий горизонт</h2><p>Перший день у Aurora Entertainment, нові знайомства та перші випробування.</p></div><span class="lock-label">ПІСЛЯ ПРОЛОГУ</span></article><article class="chapter-locked"><span class="lock-mark">Ⅲ</span><div><p class="eyebrow">РОЗДІЛ 02</p><h2>Нова глава</h2><p>Твоя історія ще пишеться.</p></div><span class="lock-label">СКОРО</span></article></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>РОЗДІЛИ ІСТОРІЇ</span></footer></main>`;
 }
 
+function readDreamwalkerSaveSlots(){
+    try {
+        const parsed = JSON.parse(localStorage.getItem("dreamwalkerSaveSlots") || "{}");
+        return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) { return {}; }
+}
+
+function formatSaveDate(timestamp){
+    if (!timestamp) return "Час невідомий";
+    try {
+        return new Date(timestamp).toLocaleString("uk-UA", {
+            day: "2-digit", month: "long", year: "numeric",
+            hour: "2-digit", minute: "2-digit"
+        });
+    } catch (_) { return "Збереження"; }
+}
+
+function getSaveLocation(data){
+    const scene = data?.sceneData;
+    const title = scene?.title || data?.sceneName || "DREAMWALKER";
+    const count = scene?.steps?.length || 0;
+    const step = Math.min((Number(data?.step) || 0) + 1, count || 1);
+    return { title, step, count };
+}
+
+function saveToSlot(slotNumber){
+    if (typeof saveGameProgress === "function" && typeof currentScene !== "undefined" && currentScene) saveGameProgress(true);
+    let progress = null;
+    try { progress = JSON.parse(localStorage.getItem("dreamwalkerProgress") || "null"); } catch (_) {}
+    if (!progress?.sceneData?.steps?.length) {
+        alert("Спочатку розпочни історію — тоді тут можна буде створити збереження.");
+        return;
+    }
+    const slots = readDreamwalkerSaveSlots();
+    slots[String(slotNumber)] = { ...progress, updatedAt: Date.now(), slotNumber: Number(slotNumber) };
+    try {
+        localStorage.setItem("dreamwalkerSaveSlots", JSON.stringify(slots));
+        showSaves();
+    } catch (error) {
+        console.error("Не вдалося створити збереження:", error);
+        alert("Не вдалося зберегти гру. Можливо, у браузері недостатньо місця.");
+    }
+}
+
+function loadSaveSlot(slotNumber){
+    const saved = readDreamwalkerSaveSlots()[String(slotNumber)];
+    if (!saved?.sceneData?.steps?.length) return;
+    try {
+        localStorage.setItem("dreamwalkerProgress", JSON.stringify(saved));
+        if (saved.player) { player = saved.player; if (typeof savePlayer === "function") savePlayer(); }
+        if (typeof resumeGame === "function") resumeGame();
+    } catch (error) {
+        console.error("Не вдалося відкрити збереження:", error);
+        alert("Не вдалося відкрити це збереження.");
+    }
+}
+
+function deleteSaveSlot(slotNumber){
+    const slots = readDreamwalkerSaveSlots();
+    if (!slots[String(slotNumber)] || !confirm("Видалити це збереження? Цю дію не можна скасувати.")) return;
+    delete slots[String(slotNumber)];
+    localStorage.setItem("dreamwalkerSaveSlots", JSON.stringify(slots));
+    showSaves();
+}
+
 function showSaves(){
-app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div><section class="sub-menu-content"><p class="eyebrow">ТВОЇ МОМЕНТИ</p><h1 class="section-title">Збереження</h1><p class="section-lead">Збережені моменти твоєї історії будуть зібрані тут.</p><div class="empty-state"><div class="empty-symbol">◇</div><h2>Поки що тут тихо</h2><p>Почни пригоду — і важливі моменти з'являться у цьому просторі.</p><button class="panel-primary" onclick="newGame()">Створити історію <span>→</span></button></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>ЗБЕРІГАЙ ВАЖЛИВЕ</span></footer></main>`;
+    const slots = readDreamwalkerSaveSlots();
+    let autosave = null;
+    try { autosave = JSON.parse(localStorage.getItem("dreamwalkerProgress") || "null"); } catch (_) {}
+    const validAutosave = !!autosave?.sceneData?.steps?.length;
+    const cards = [1, 2, 3].map(number => {
+        const saved = slots[String(number)];
+        if (!saved?.sceneData?.steps?.length) return `<article class="save-slot-card save-slot-empty">
+            <div class="save-slot-top"><span class="save-slot-number">SLOT 0${number}</span><span class="save-slot-status">ПОРОЖНЬО</span></div>
+            <div class="save-slot-empty-mark">＋</div><h2>Вільний слот</h2>
+            <p>Збережи тут поточний момент своєї історії.</p>
+            <button class="panel-primary" onclick="saveToSlot(${number})" ${validAutosave ? "" : "disabled"}>Зберегти тут <span>→</span></button>
+        </article>`;
+        const info = getSaveLocation(saved);
+        return `<article class="save-slot-card">
+            <div class="save-slot-top"><span class="save-slot-number">SLOT 0${number}</span><span class="save-slot-status">ЗБЕРЕЖЕНО</span></div>
+            <div class="save-slot-symbol">✧</div><h2>${escapeHtml(info.title)}</h2>
+            <p class="save-slot-meta">${formatSaveDate(saved.updatedAt)}</p>
+            <p class="save-slot-progress">Епізод ${info.step}${info.count ? " / " + info.count : ""}</p>
+            <div class="save-slot-actions"><button class="panel-primary" onclick="loadSaveSlot(${number})">Завантажити <span>→</span></button>
+            <button class="save-slot-delete" onclick="deleteSaveSlot(${number})">Видалити</button></div>
+        </article>`;
+    }).join("");
+    const autosaveCard = validAutosave ? (() => {
+        const info = getSaveLocation(autosave);
+        return `<article class="save-autosave-card"><div><span class="save-slot-status">АВТОЗБЕРЕЖЕННЯ</span>
+            <h2>${escapeHtml(info.title)}</h2><p>${formatSaveDate(autosave.updatedAt)} · Епізод ${info.step}${info.count ? " / " + info.count : ""}</p>
+            </div><button class="panel-primary" onclick="continueGame()">Продовжити <span>→</span></button></article>`;
+    })() : `<div class="empty-state"><div class="empty-symbol">◷</div><h2>Історія ще не почалася</h2>
+        <p>Почни гру, щоб з'явилося перше автозбереження.</p><button class="panel-primary" onclick="newGame()">Створити історію <span>→</span></button></div>`;
+    app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div>
+      <section class="sub-menu-content"><p class="eyebrow">ТВОЇ МОМЕНТИ</p><h1 class="section-title">Збереження</h1>
+      <p class="section-lead">Автозбереження та три окремі слоти для важливих моментів історії.</p>
+      <div class="save-autosave-wrap">${autosaveCard}</div><div class="save-slots-grid">${cards}</div></section>
+      <footer class="menu-footer"><span>© DREAMWALKER</span><span>ТВОЯ ІСТОРІЯ — ТВОЇ РІШЕННЯ</span></footer></main>`;
 }
 
 function showSettings(){

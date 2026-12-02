@@ -29,6 +29,21 @@ function startScene(sceneName) {
     showStep();
 }
 
+function getStoryProgressPercent() {
+    const chapterOrder = ["chapter1", "chapter1_2", "chapter1_3", "chapter1_4", "chapter1_5", "chapter1_6", "chapter1_7", "chapter1_8", "chapter1_9", "chapter1_10", "chapter1_11"];
+    if (!currentSceneName || !currentSceneName.startsWith("chapter1")) {
+        return currentScene?.steps?.length ? Math.round(((currentStep + 1) / currentScene.steps.length) * 100) : 0;
+    }
+    let total = 0;
+    let completed = 0;
+    chapterOrder.forEach(name => {
+        const length = scenes[name]?.steps?.length || 0;
+        total += length;
+        if (name === currentSceneName) completed += currentStep + 1;
+        else if (chapterOrder.indexOf(name) < chapterOrder.indexOf(currentSceneName)) completed += length;
+    });
+    return total ? Math.min(100, Math.round((completed / total) * 100)) : 0;
+}
 function showStep() {
     if (!currentScene || !currentScene.steps[currentStep]) return;
     clearInterval(typingTimer);
@@ -39,6 +54,7 @@ function showStep() {
     try { updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Не вдалося оновити аудіо:", error); }
     try { playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Аудіоефекти сцени недоступні:", error); }
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
+    const progressPercent = getStoryProgressPercent();
     const speakerMarkup = step.speaker
         ? `<div class="speaker character-speaker"><span class="speaker-orbit">✦</span>${escapeHtml(step.speaker)}</div>`
         : step.name === true
@@ -50,7 +66,7 @@ function showStep() {
         <div class="screen">
           <div id="background" class="background-show"></div>
           <div class="scene-vignette"></div>
-          <div class="scene-topbar"><div class="scene-brand"><span>✦</span> DREAMWALKER</div><div class="scene-progress"><span style="width:${Math.round(((currentStep + 1) / currentScene.steps.length) * 100)}%"></span></div><button class="scene-pause" type="button" onclick="togglePause()" aria-label="Пауза">Ⅱ</button></div>
+          <div class="scene-topbar"><div class="scene-brand"><span>✦</span> DREAMWALKER</div><div class="scene-progress"><span style="width:${progressPercent}%"></span></div><button class="scene-pause" type="button" onclick="togglePause()" aria-label="Пауза">Ⅱ</button></div>
           <div id="dialogue-box">
             <div class="dialogue-topline"><span class="dialogue-chapter">${escapeHtml(currentScene.title || "DREAMWALKER")}</span><span class="dialogue-counter">${String(currentStep + 1).padStart(2,"0")} / ${String(currentScene.steps.length).padStart(2,"0")}</span></div>
             ${speakerMarkup}

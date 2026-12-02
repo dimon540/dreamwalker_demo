@@ -444,3 +444,48 @@ Object.assign(window.DW_I18N.en, {
   "«Нічого собі. Тут можна нормально працювати», — тихо каже Рін, зупинившись біля музичної клавіатури.": "“Wow. You could actually get some serious work done here,” Rin says quietly, stopping beside a music keyboard.",
   "Вона вже простягає руку до клавіш, але зупиняється. «Краще не чіпати чуже обладнання без дозволу».": "She reaches towards the keys, then stops herself. “Better not touch equipment that isn't ours without asking.”"
 });
+
+
+// Chapter 1 — literary English localization, creative lab setup.
+Object.assign(window.DW_I18N.en, {
+  "Учасники займають місця. До великого екрана виходить співробітник програми.": "The participants take their places. A program coordinator steps up beside the large screen.",
+  "«Сьогоднішнє заняття присвячене командній роботі та творчому мисленню. Вам потрібно буде розділитися на невеликі групи й розробити концепцію музичного проєкту».": "“Today's session is about teamwork and creative thinking. You'll be split into small groups and asked to develop a concept for a music project.”",
+  "Співробітник програми": "Program Coordinator",
+  "На екрані з'являється тема: «Музика, яка розповідає історію без слів».": "A prompt appears on the screen: “Music That Tells a Story Without Words.”",
+  "«Ви можете використовувати будь-які ідеї, інструменти й підходи. Важливо не тільки вигадати концепцію, а й пояснити, як її можна реалізувати».": "“You're free to use any ideas, tools, or approaches you like. The important thing is not only to come up with a concept, but also to explain how you would bring it to life.”",
+  "«Це не повноцінний іспит. Ми хочемо побачити, як ви думаєте, спілкуєтеся й працюєте разом».": "“This isn't a formal exam. We want to see how you think, communicate, and work together.”",
+  "Учасників розподіляють по групах. Ти опиняєшся за одним столом із кількома незнайомими людьми. Рін працюватиме в іншій команді неподалік.": "The participants are divided into groups. You find yourself at a table with several strangers. Rin is assigned to another team nearby.",
+  "«Ну що, є якісь ідеї?» — запитує один з учасників. Спершу ніхто не відповідає.": "“So, does anyone have any ideas?” one of the participants asks. At first, no one answers.",
+  "«Може, зробимо щось емоційне? Передамо настрій людини через музику», — пропонує дівчина навпроти.": "“What if we made something emotional? Something that conveys a person's state of mind through music,” suggests the girl opposite you.",
+  "Учасниця групи": "Group Member",
+  "«Це занадто загально. Нам потрібна конкретніша історія — з початком і кінцем, щоб музика змінювалася разом із нею», — заперечує інший учасник.": "“That's too broad. We need a more specific story, with a beginning and an ending, so the music can change along with it,” another participant counters.",
+  "Учасник групи": "Group Member",
+  "Ти слухаєш їх і помічаєш, що в голові вже з'являються власні думки. Однак ти ще не знаєш, чи варто одразу втручатися.": "You listen to them and realize that ideas of your own are already taking shape. Still, you're not sure whether you should jump in just yet.",
+  "Як ти поводитимешся під час першого обговорення?": "How will you approach the first discussion?",
+  "Одразу запропоную власну ідею": "I'll put forward my own idea right away.",
+  "У мене є думка. Можливо, ми могли б розповісти історію людини, яка вирушає в дорогу, і передати зміни її настрою самою музикою.": "I have an idea. What if we told the story of someone setting out on a journey, and let the music itself convey how their feelings change along the way?",
+  "Учасники повертаються до тебе. Дівчина навпроти киває: «Це вже конкретніше. Можна спробувати розвинути цю думку».": "The others turn towards you. The girl opposite nods. “That's more specific. We could try building on that.”",
+  "Спочатку вислухаю всіх": "I'll hear everyone out first.",
+  "Мені здається, спершу варто почути всі пропозиції. Тоді буде легше зрозуміти, що з них можна поєднати.": "I think we should hear everyone's suggestions first. Then it'll be easier to see which ideas might work together.",
+  "Декілька учасників погоджуються. Розмова стає спокійнішою, і кожен отримує можливість висловитися.": "Several participants agree. The discussion settles down, giving everyone a chance to speak.",
+  "Спробую об'єднати пропозиції": "I'll try to bring the ideas together.",
+  "А що, якщо поєднати емоційну історію з чітким розвитком? Почати спокійно, а потім поступово змінювати ритм і звучання.": "What if we combine an emotional story with a clear progression? We could start quietly, then gradually change the rhythm and the sound.",
+  "«Тоді в нас буде і зрозуміла історія, і музичний розвиток», — погоджується один з учасників.": "“That way we'd have both a clear story and a musical progression,” one of the participants agrees.",
+  "Візьму на себе організацію": "I'll take charge of organizing things.",
+  "Давайте спершу визначимо, скільки в нас часу, які частини потрібно підготувати й хто за що відповідатиме. Так ми не загубимося в ідеях.": "Let's first work out how much time we have, what needs to be prepared, and who's responsible for each part. That way, we won't get lost in our ideas.",
+  "Учасники швидко погоджуються розподілити завдання. Обговорення нарешті набуває чіткішої структури.": "The group quickly agrees to divide up the tasks. At last, the discussion begins to take shape.",
+  "Поступово група переходить від загальних фраз до конкретної концепції. Ви вирішуєте створити коротку композицію про дорогу й зміни.": "Gradually, the group moves from broad ideas to a concrete concept. You decide to create a short composition about a journey and change.",
+  "На початку музика має бути спокійною та трохи одноманітною. Згодом до неї додаються нові інструменти, ритм стає виразнішим, а фінал звучить упевненіше.": "The music will begin quietly, almost monotonously. New instruments will gradually enter, the rhythm will become more pronounced, and the ending will sound more assured.",
+  "Один з учасників пропонує додати різкий перехід посеред композиції. Інша учасниця вважає, що він буде занадто драматичним.": "One participant suggests adding an abrupt transition halfway through the piece. Another thinks it would be too dramatic.",
+  "Ви сперечаєтеся кілька хвилин. Деякі пропозиції доводиться відкинути, бо часу на їх реалізацію просто не вистачить.": "You debate it for several minutes. Some suggestions have to be set aside because there simply isn't enough time to carry them out.",
+  "«Мені здається, не треба намагатися вмістити все. Краще зробити одну зрозумілу річ добре, ніж п'ять ідей наполовину», — каже учасниця групи.": "“I don't think we should try to fit everything in. It's better to do one clear thing well than five ideas halfway,” one of the group members says.",
+  "Ти погоджуєшся або пропонуєш свій варіант. Робота рухається вперед, хоча до ідеалу ще далеко.": "You agree, or offer an alternative of your own. The work moves forward, even if it's still far from perfect.",
+  "Співробітник повідомляє, що до презентацій залишилося п'ять хвилин. Команда розподіляє ролі: хтось пояснюватиме основну історію, хтось — музичну структуру.": "The coordinator announces that there are five minutes left before the presentations. Your team divides the roles: one person will explain the story, another the musical structure.",
+  "Коли тобі пропонують коротко представити частину концепції, що ти обереш?": "When you're asked to present part of the concept, what will you do?",
+  "Погоджуся виступити": "I'll agree to present.",
+  "Добре. Я можу пояснити, як ми хочемо передати зміни настрою через музику.": "All right. I can explain how we want to convey the changing mood through music.",
+  "«Чудово. Тоді після короткого вступу передамо слово тобі», — відповідає учасник групи.": "“Great. We'll hand it over to you after a brief introduction,” one of your teammates says.",
+  "Запропоную іншого учасника": "I'll suggest someone else.",
+  "Мені здається, цю частину краще представить той, хто детальніше працював із музичною структурою.": "I think the person who worked more closely on the musical structure would be better suited to present this part.",
+  "Учасник погоджується й бере на себе пояснення. Ти допомагаєш перевірити, чи все зрозуміло сформульовано.": "The participant agrees to explain it. You help make sure everything is clear and well phrased."
+});

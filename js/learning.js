@@ -110,6 +110,7 @@ var items=[
 return items.map(function(x){return'<button class="dw-conversation-card" onclick="dwStartConversation(\''+x.id+'\')"><span>'+x.symbol+'</span><b>'+x.name+'</b><small>'+x.role+'</small><em>'+x.line+'</em><i>→</i></button>';}).join("");
 }
 window.dwRenderLearning=render;
+window.dwShowWords=function(){render("words");};
 window.closeLearningCenter=function(){window.closeLearningOverlay();if(window.__dwLearningReturn&&typeof currentScene!=="undefined"&&currentScene){window.__dwLearningReturn=false;window.showStep();window.togglePause(false);}else{window.__dwLearningReturn=false;window.showMenu();}};
 window.dwToggleLearned=function(encoded){
 var word=decodeURIComponent(encoded),d=read(),item=d.words.find(function(x){return x.en===word;});

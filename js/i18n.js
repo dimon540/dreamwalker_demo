@@ -131,12 +131,32 @@ window.DW_I18N.en = {
 window.DW_I18N.uk = {};
 window.dwTranslate = function(value) {
   if (typeof value !== "string" || !value) return value;
-  const lang = window.settings?.language || "uk";
+  const lang = (typeof settings !== "undefined" ? settings.language : "uk") || "uk";
   return lang === "en" ? (window.DW_I18N.en[value] || value) : value;
 };
 window.dwLocalizedStep = function(step) {
-  if (!step || (window.settings?.language || "uk") !== "en") return step;
+  const lang = (typeof settings !== "undefined" ? settings.language : "uk") || "uk";
+  if (!step || lang !== "en") return step;
   const copy = { ...step, text: window.dwTranslate(step.text), speaker: window.dwTranslate(step.speaker) };
   if (Array.isArray(step.choices)) copy.choices = step.choices.map(choice => ({ ...choice, label: window.dwTranslate(choice.label), reply: window.dwTranslate(choice.reply) }));
   return copy;
 };
+
+window.dwLocalizeDOM = function(root=document.getElementById("app")) {
+  if (!root) return;
+  const lang = (typeof settings !== "undefined" ? settings.language : "uk") || "uk";
+  const map = window.DW_I18N.en || {};
+  const reverse = window.DW_I18N.reverse || (window.DW_I18N.reverse = Object.fromEntries(Object.entries(map).map(([uk,en]) => [en,uk])));
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const raw=node.nodeValue, trimmed=raw.trim();
+    if (!trimmed) return;
+    const translated = lang === "en" ? map[trimmed] : reverse[trimmed];
+    if (translated) node.nodeValue=raw.replace(trimmed,translated);
+  });
+};
+if (typeof MutationObserver !== "undefined") {
+  const appRoot=document.getElementById("app");
+  if (appRoot) new MutationObserver(() => window.dwLocalizeDOM(appRoot)).observe(appRoot,{childList:true,subtree:true,characterData:true});
+}

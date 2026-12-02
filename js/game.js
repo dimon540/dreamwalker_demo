@@ -119,7 +119,9 @@ function showStep() {
     if (step.visual === "whiteout") bg.classList.add("background-whiteout");
 
     const dialogue = document.getElementById("dialogue");
+    dialogue.style.fontSize = "";
     typeText(step.text || "", dialogue);
+    window.onresize = () => fitDialogueText(dialogue);
 
     if (isChoice) {
         const list = document.getElementById("choice-list");
@@ -155,8 +157,22 @@ function renderChapterPlaceholder(visual) {
       '<div class="chapter-art-floor"></div><div class="chapter-art-grain"></div></div>'
     ].join("");
 }
+function fitDialogueText(target) {
+    if (!target) return;
+    const computed = window.getComputedStyle(target);
+    const baseSize = parseFloat(computed.fontSize) || 18;
+    const minSize = window.innerWidth <= 700 ? 12 : 13;
+    let size = baseSize;
+    target.style.fontSize = size + "px";
+    while (target.scrollHeight > target.clientHeight + 1 && size > minSize) {
+        size -= 0.5;
+        target.style.fontSize = size + "px";
+    }
+}
+
 function typeText(value, target) {
     target.textContent = "";
+    target.style.fontSize = "";
     const text = String(value);
     let index = 0;
     typing = true;
@@ -164,9 +180,11 @@ function typeText(value, target) {
     typingTimer = setInterval(() => {
         target.textContent += text[index] || "";
         index += 1;
+        if (index % 12 === 0) fitDialogueText(target);
         if (index >= text.length) {
             clearInterval(typingTimer);
             typing = false;
+            fitDialogueText(target);
         }
     }, speed);
 }
@@ -176,6 +194,7 @@ function revealCurrentText() {
     const target = document.getElementById("dialogue");
     if (target && currentScene?.steps[currentStep]) {
         target.textContent = currentScene.steps[currentStep].text || "";
+        fitDialogueText(target);
     }
     typing = false;
 }

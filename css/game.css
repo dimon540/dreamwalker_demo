@@ -675,3 +675,18 @@
 
 .pause-journal{display:block;width:100%;margin:9px 0 0;padding:12px 16px;border:1px solid rgba(205,184,245,.22);border-radius:7px;background:rgba(184,155,235,.09);color:#e8dcfb;font-size:12px;letter-spacing:.25px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;}
 .pause-journal:hover{background:rgba(184,155,235,.17);border-color:rgba(220,201,255,.45);transform:translateY(-1px);}
+
+
+/* In-game settings panel */
+.ingame-settings{width:min(100%,390px);margin:17px auto 0;padding:18px 19px;border:1px solid rgba(216,198,250,.2);border-radius:12px;background:linear-gradient(145deg,rgba(32,27,51,.98),rgba(15,16,31,.99));box-shadow:0 18px 55px rgba(0,0,0,.3);text-align:left;}
+.ingame-settings[hidden]{display:none!important;}
+.ingame-settings h3{margin:4px 0 12px;color:#f5efff;font-size:23px;font-weight:400;}
+.ingame-setting{display:block;margin:14px 0;color:#e8def8;font-size:12px;}
+.ingame-setting>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;}
+.ingame-setting b{color:#cbb5f1;font-weight:500;}
+.ingame-setting input[type=range]{width:100%;accent-color:#c3a8ee;cursor:pointer;}
+.ingame-setting-toggle{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(220,210,255,.1);}
+.ingame-setting-toggle input{width:17px;height:17px;accent-color:#c3a8ee;}
+.ingame-settings-actions{display:flex;gap:9px;margin-top:17px;}
+.ingame-settings-actions button{flex:1;margin:0;padding:12px 9px;font-size:11px;}
+@media(max-height:720px){.pause-card{max-height:94vh;overflow-y:auto;padding-top:20px;padding-bottom:20px;}.ingame-settings{padding:13px 15px;margin-top:10px}.ingame-setting{margin:10px 0;}}

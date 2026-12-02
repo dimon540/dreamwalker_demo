@@ -20,7 +20,7 @@
       title: "Взаємини", subtitle: "Люди, зв'язки та історії, які ви створюєте разом.",
       note: "Показники взаємин приховані. Тут відображається лише те, що героїня вже може відчути або зрозуміти.",
       back: "← Назад", return: "Повернутися до історії", menu: "До головного меню",
-      recent: "Останні зміни", empty: "Важливі моменти ваших взаємин з'являтимуться тут у міру проходження.",
+      recent: "Останні зміни", empty: "Важливі моменти ваших взаємин з'являтимуться тут у міру проходження.", noPeople: "Тут з’являтимуться люди, з якими героїня познайомиться під час історії.",
       states: { acquaintance:"Знайомство", warming:"Контакт стає теплішим", trust:"Формується довіра", friend:"Дружній зв'язок", close:"Близька людина", romance:"Романтична іскра", tension:"Є невирішена напруга", professional:"Професійний зв'язок", family:"Родинний зв'язок", distant:"Поки що дистанція" },
       types: { friend:"Дружба", romance:"Романтика", family:"Родина", professional:"Професійний зв'язок", rivalry:"Суперництво", acquaintance:"Знайомство" },
       memory: "Ти зробила вибір, який вплинув на ваш зв'язок.", future: "Цей зв'язок ще може змінитися."
@@ -29,7 +29,7 @@
       title: "Relationships", subtitle: "People, bonds and stories you create together.",
       note: "Relationship values stay hidden. This page only reflects what the heroine can currently sense or understand.",
       back: "← Back", return: "Return to story", menu: "Main menu",
-      recent: "Recent moments", empty: "Important moments in your relationships will appear here as the story unfolds.",
+      recent: "Recent moments", empty: "Important moments in your relationships will appear here as the story unfolds.", noPeople: "People will appear here as the heroine meets them throughout the story.",
       states: { acquaintance:"Getting acquainted", warming:"A warmer connection", trust:"Trust is growing", friend:"A friendly bond", close:"Someone close", romance:"A romantic spark", tension:"Unresolved tension", professional:"Professional connection", family:"Family bond", distant:"Still keeping a distance" },
       types: { friend:"Friendship", romance:"Romance", family:"Family", professional:"Professional", rivalry:"Rivalry", acquaintance:"Acquaintance" },
       memory: "You made a choice that affected this connection.", future: "This connection can still change."
@@ -44,6 +44,7 @@
       id: person.id, name: person.name, en: person.en || person.name,
       role: person.role || "", enRole: person.enRole || person.role || "",
       kind: person.kind || "acquaintance",
+      discovered: person.discovered === true,
       trust: 0, closeness: 0, friendship: 0, romance: 0, respect: 0, tension: 0,
       history: [], flags: {}
     };
@@ -58,7 +59,7 @@
       if (!people[id]) people[id] = freshRecord({ id, ...defaults[id] });
       else {
         const base = freshRecord({ id, ...defaults[id] });
-        people[id] = { ...base, ...people[id], history: Array.isArray(people[id].history) ? people[id].history : [], flags: people[id].flags || {} };
+        people[id] = { ...base, ...people[id], history: Array.isArray(people[id].history) ? people[id].history : [], flags: people[id].flags || {}, discovered: people[id].discovered === true || (Array.isArray(people[id].history) && people[id].history.length > 0) };
       }
     });
     return { version: VERSION, people, appliedChoices: Array.isArray(saved.appliedChoices) ? saved.appliedChoices : [] };
@@ -83,6 +84,21 @@
     return true;
   };
 
+  window.discoverRelationshipCharacter = function (id) {
+    const person = data.people[id];
+    if (!person || person.discovered) return false;
+    person.discovered = true;
+    persist();
+    return true;
+  };
+
+  window.discoverRelationshipFromSpeaker = function (speaker) {
+    if (!speaker) return false;
+    const value = String(speaker).trim().toLocaleLowerCase();
+    const match = Object.values(data.people).find(person => [person.name, person.en].some(name => name && String(name).toLocaleLowerCase() === value));
+    return match ? window.discoverRelationshipCharacter(match.id) : false;
+  };
+
   window.applyRelationshipChoice = function (choice, context) {
     if (!choice || !choice.relationships) return;
     const ctx = context || {};
@@ -95,6 +111,7 @@
         data.people[id] = freshRecord({ id, ...p });
       }
       const person = data.people[id];
+      person.discovered = true;
       const change = effects[id] || {};
       ["trust","closeness","friendship","romance","respect","tension"].forEach(key => {
         if (Number.isFinite(Number(change[key]))) person[key] = Math.max(0, Math.min(100, person[key] + Number(change[key])));
@@ -144,7 +161,7 @@
   function render() {
     data = load();
     const en = isEn();
-    const people = Object.values(data.people);
+    const people = Object.values(data.people).filter(person => person.discovered === true);
     const cards = people.map(person => {
       const name = en ? person.en : person.name;
       const role = en ? person.enRole : person.role;
@@ -162,7 +179,7 @@
     }).join("");
     const html = '<main class="dw-relationships-page"><header class="dw-rel-header"><button onclick="closeRelationships()">' + t("back") + '</button><span>✦ DREAMWALKER</span></header>' +
       '<section class="dw-rel-content"><p class="dw-rel-kicker">DREAMWALKER · CONNECTIONS</p><h1>' + t("title") + '</h1><p class="dw-rel-subtitle">' + t("subtitle") + '</p>' +
-      '<div class="dw-rel-note"><span>✧</span><p>' + t("note") + '</p></div><div class="dw-rel-grid">' + cards + '</div>' +
+      '<div class="dw-rel-note"><span>✧</span><p>' + t("note") + '</p></div>' + (cards ? '<div class="dw-rel-grid">' + cards + '</div>' : '<p class="dw-rel-empty">' + t("noPeople") + '</p>') +
       '<section class="dw-rel-history"><div class="dw-rel-history-heading"><span>' + t("recent") + '</span><i></i></div>' +
       (people.some(p => p.history.length) ? people.flatMap(p => p.history.slice(0,3).map(item => ({...item, person: en ? p.en : p.name}))).sort((a,b) => b.date-a.date).slice(0,8).map(item => '<article class="dw-rel-history-row"><b>' + escape(item.person) + '</b><span>' + escape(en ? labels.en.memory : (item.summary || labels.uk.memory)) + '</span><small>' + new Date(item.date).toLocaleDateString(en ? "en-US" : "uk-UA") + '</small></article>').join("") : '<p class="dw-rel-empty">' + t("empty") + '</p>') +
       '</section><button class="dw-rel-return" onclick="closeRelationships()">' + (window.__dwRelationshipsReturnToGame ? t("return") : t("menu")) + ' <span>→</span></button></section></main>';

@@ -1,0 +1,22 @@
+/* DREAMWALKER — relationships journal */
+.dw-relationships-page{position:fixed;inset:0;z-index:10000;overflow:auto;background:radial-gradient(ellipse at 18% 8%,rgba(118,91,173,.2),transparent 38%),linear-gradient(145deg,#0c1020,#17172b 55%,#101426);color:#f4f0ff;font-family:inherit}
+.dw-rel-header{max-width:1180px;margin:auto;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(221,211,255,.12);letter-spacing:.16em;font-size:11px;color:#c9bce8}
+.dw-rel-header button{border:0;background:transparent;color:#d9cdef;font:inherit;cursor:pointer;letter-spacing:.08em}
+.dw-rel-content{width:min(1080px,calc(100% - 40px));margin:54px auto 70px}
+.dw-rel-kicker{font-size:10px;letter-spacing:.24em;color:#b7a5db}
+.dw-rel-content h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,66px);font-weight:400;letter-spacing:-.04em;margin:12px 0}
+.dw-rel-subtitle{color:#bcb7ce;font-size:15px;max-width:620px;line-height:1.7}
+.dw-rel-note{display:flex;gap:14px;align-items:center;margin:30px 0;padding:16px 18px;border:1px solid rgba(203,185,244,.18);background:rgba(255,255,255,.035);border-radius:14px;color:#c5bdd6}
+.dw-rel-note span{font-size:22px;color:#d5c1ff}.dw-rel-note p{margin:0;font-size:12px;line-height:1.65}
+.dw-rel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dw-rel-card{position:relative;overflow:hidden;padding:24px;border:1px solid rgba(218,205,255,.14);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));min-height:225px}
+.dw-rel-card:before{content:"";position:absolute;width:170px;height:170px;right:-80px;top:-90px;border-radius:50%;background:rgba(169,139,230,.10);filter:blur(4px)}
+.dw-rel-card-top{display:flex;justify-content:space-between;align-items:center}.dw-rel-symbol{font-size:25px;color:#d7c2ff}.dw-rel-kind{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a99dbf}
+.dw-rel-card h2{font:400 27px Georgia,serif;margin:17px 0 5px}.dw-rel-role{font-size:11px;color:#aaa4ba;margin:0}
+.dw-rel-status{display:flex;align-items:center;gap:9px;margin-top:19px;color:#d8c9f4;font-size:12px}.dw-rel-status i{width:6px;height:6px;border-radius:50%;background:#bba0ec;box-shadow:0 0 12px #bba0ec}
+.dw-rel-description{font-size:12px;line-height:1.65;color:#c2bdcd;margin:12px 0 0;max-width:440px}
+.dw-rel-last{display:flex;flex-direction:column;gap:5px;margin-top:17px;padding-top:13px;border-top:1px solid rgba(255,255,255,.09);font-size:11px;color:#ded5ed}.dw-rel-last small{font-size:9px;letter-spacing:.1em;color:#9d91b2}.dw-rel-placeholder{color:#9991a8;font-style:italic}
+.dw-rel-history{margin-top:48px}.dw-rel-history-heading{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.2em;color:#c5b5e6}.dw-rel-history-heading i{height:1px;background:rgba(214,198,244,.18);flex:1}
+.dw-rel-history-row{display:grid;grid-template-columns:150px 1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08);align-items:center;font-size:12px}.dw-rel-history-row b{font-weight:500;color:#e9e1f5}.dw-rel-history-row span{color:#bcb5c9}.dw-rel-history-row small{color:#91899f}.dw-rel-empty{font-size:12px;color:#a9a1b6;padding:18px 0}
+.dw-rel-return{display:block;margin:40px auto 0;padding:14px 22px;border:1px solid rgba(220,203,255,.3);border-radius:999px;background:rgba(207,185,255,.1);color:#eee5ff;font:inherit;font-size:12px;cursor:pointer}.dw-rel-return span{margin-left:12px}
+@media(max-width:680px){.dw-rel-content{margin:34px auto 48px}.dw-rel-grid{grid-template-columns:1fr}.dw-rel-card{min-height:0;padding:20px}.dw-rel-history-row{grid-template-columns:1fr auto;gap:6px}.dw-rel-history-row span{grid-column:1/-1;grid-row:2}.dw-rel-history-row small{grid-column:2;grid-row:1}.dw-rel-header{padding:18px 20px}}

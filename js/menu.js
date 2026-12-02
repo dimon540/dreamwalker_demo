@@ -321,6 +321,7 @@ function saveToSlot(slotNumber){
         return;
     }
     const slots = readDreamwalkerSaveSlots();
+    if (slots[String(slotNumber)] && !confirm("Перезаписати збереження в цьому слоті? Попередня версія буде замінена.")) return;
     slots[String(slotNumber)] = { ...progress, updatedAt: Date.now(), slotNumber: Number(slotNumber) };
     try {
         localStorage.setItem("dreamwalkerSaveSlots", JSON.stringify(slots));
@@ -372,6 +373,7 @@ function showSaves(){
             <p class="save-slot-meta">${formatSaveDate(saved.updatedAt)}</p>
             <p class="save-slot-progress">Епізод ${info.step}${info.count ? " / " + info.count : ""}</p>
             <div class="save-slot-actions"><button class="panel-primary" onclick="loadSaveSlot(${number})">Завантажити <span>→</span></button>
+            <button class="save-slot-overwrite" onclick="saveToSlot(${number})">Перезаписати</button>
             <button class="save-slot-delete" onclick="deleteSaveSlot(${number})">Видалити</button></div>
         </article>`;
     }).join("");

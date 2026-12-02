@@ -503,3 +503,35 @@
   .screen-intro #dialogue-box #dialogue{max-height:23vh}
   .screen-intro #dialogue-box .choice-list{max-height:22vh}
 }
+
+
+/* DREAMWALKER — dialogue auto-fit, no text scrolling */
+.screen-intro #dialogue-box{
+  max-height:min(48vh,460px);
+  overflow:hidden;
+}
+.screen-intro #dialogue-box #dialogue{
+  max-height:min(25vh,230px);
+  min-height:0;
+  overflow:hidden;
+  padding:3px 0 5px;
+  scrollbar-width:none;
+}
+.screen-intro #dialogue-box #dialogue::-webkit-scrollbar{display:none}
+.screen-intro #dialogue-box .choice-list{
+  overflow:visible;
+  max-height:none;
+}
+@media(max-width:700px){
+  .screen-intro #dialogue-box{max-height:66vh;overflow:hidden}
+  .screen-intro #dialogue-box #dialogue{
+    max-height:23vh;
+    overflow:hidden;
+    padding:0;
+  }
+  .screen-intro #dialogue-box .choice-list{max-height:none;overflow:visible}
+}
+@media(max-height:650px) and (min-width:701px){
+  .screen-intro #dialogue-box{max-height:44vh}
+  .screen-intro #dialogue-box #dialogue{max-height:20vh}
+}

@@ -617,7 +617,7 @@ function updateChapterAudio(sceneName, step) {
         "chapter-room": [],
         "chapter-packing": [],
         "chapter-travel": ["train_ambience.mp3", "train_rail.mp3"],
-        "chapter-station": ["station_ambience.mp3", "crowd_murmur.mp3"],
+        "chapter-station": ["station_ambience.mp3", "city_ambience.mp3", "crowd_murmur.mp3"],
         "chapter-lobby": ["lobby_ambience.mp3", "crowd_murmur.mp3"],
         "chapter-auditorium": ["lobby_ambience.mp3", "crowd_murmur.mp3"],
         "chapter-lounge": ["lobby_ambience.mp3", "crowd_murmur.mp3"],
@@ -638,13 +638,16 @@ function updateChapterAudio(sceneName, step) {
         if (visual === "chapter-studio") playChapterOneShot("keyboard_typing.mp3", 0.28);
         if (visual === "chapter-dorm") playChapterOneShot("phone_notification.mp3", 0.30);
         if (visual === "chapter-dorm-lounge") playChapterOneShot("lobby_footsteps.mp3", 0.24);
-        if (visual === "chapter-elevator") playChapterOneShot("elevator_ding.mp3", 0.35);
         chapterLastVisual = visual;
     }
 
     // Small phone and interface details are tied to the actual story beat,
     // not to every dialogue line, so they never repeat while advancing text.
     const text = String(step.text || "");
+    if (/ліфт зупиняється|лунає тихий сигнал/i.test(text) && chapterOneShotKey !== "elevator-arrival") {
+        playChapterOneShot("elevator_ding.mp3", 0.42);
+        chapterOneShotKey = "elevator-arrival";
+    }
     const cue = /телефон|повідомлен|сповіщенн|вібрує/i.test(text) ? "phone" :
         /натискаєш|відкриваєш застосунок|відкриваєш лист/i.test(text) ? "touch" : "";
     if (cue && cue !== chapterOneShotKey) {

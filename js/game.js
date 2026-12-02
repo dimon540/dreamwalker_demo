@@ -50,6 +50,7 @@ function showStep() {
     typing = false;
 
     const step = currentScene.steps[currentStep];
+    try { if (typeof registerCharacterDiscoveries === "function") registerCharacterDiscoveries(step); } catch (error) { console.warn("Не вдалося оновити журнал персонажів:", error); }
     saveGameProgress();
     try { updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Не вдалося оновити аудіо:", error); }
     try { updateChapterAudio(currentSceneName, step); } catch (error) { console.warn("Не вдалося оновити аудіо глави:", error); }

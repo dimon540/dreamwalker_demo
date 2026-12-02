@@ -79,7 +79,7 @@ function showStep() {
             </button>
           </div>
         </div>
-        <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-journal" onclick="openCharacterJournalFromGame()">Профілі та журнал персонажів</button><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
+        <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-journal" onclick="openCharacterJournalFromGame()">Профілі та журнал персонажів</button><button class="pause-journal" onclick="openInGameSettings()">Налаштування</button><section id="ingame-settings" class="ingame-settings" hidden><p class="pause-kicker">ТВОЄ СЕРЕДОВИЩЕ</p><h3>Налаштування</h3><label class="ingame-setting"><span>Музика <b id="game-music-value">${settings.music}%</b></span><input id="game-music" type="range" min="0" max="100" value="${settings.music}"></label><label class="ingame-setting"><span>Звуки <b id="game-sound-value">${settings.sound}%</b></span><input id="game-sound" type="range" min="0" max="100" value="${settings.sound}"></label><label class="ingame-setting"><span>Швидкість тексту <b id="game-text-value">${settings.textSpeed}/10</b></span><input id="game-text" type="range" min="1" max="10" value="${settings.textSpeed}"></label><label class="ingame-setting ingame-setting-toggle"><span>Автозбереження</span><input id="game-autosave" type="checkbox" ${settings.autosave?"checked":""}></label><div class="ingame-settings-actions"><button class="pause-resume" onclick="applyInGameSettings()">Зберегти <span>→</span></button><button class="pause-menu" onclick="closeInGameSettings()">Назад</button></div></section><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
       </main>
     `;
 
@@ -428,11 +428,13 @@ function escapeHtml(value) {
 // No external audio files are required; all layers are generated with Web Audio.
 let dreamAudio = null;
 let dreamAudioNodes = [];
+let dreamAudioMaster = null;
+const chapterOneShots = new Set();
 
 function audioContext() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
-    if (!dreamAudio) dreamAudio = new Ctx();
+    if (!dreamAudio) { dreamAudio = new Ctx(); dreamAudioMaster = dreamAudio.createGain(); dreamAudioMaster.gain.value = (Number(settings?.sound ?? 80) / 100); dreamAudioMaster.connect(dreamAudio.destination); }
     if (dreamAudio.state === "suspended") dreamAudio.resume().catch(() => {});
     return dreamAudio;
 }
@@ -462,7 +464,7 @@ function tone(ctx, frequency, type, volume, destination) {
     osc.frequency.value = frequency;
     gain.gain.value = volume;
     osc.connect(gain);
-    gain.connect(destination || ctx.destination);
+    gain.connect(destination || dreamAudioMaster || ctx.destination);
     osc.start();
     dreamAudioNodes.push(osc, gain);
     return { osc, gain };
@@ -477,7 +479,7 @@ function noiseLayer(ctx, volume, filterType, cutoff) {
     gain.gain.value = volume;
     source.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(dreamAudioMaster || ctx.destination);
     source.start();
     dreamAudioNodes.push(source, filter, gain);
     return { source, filter, gain };
@@ -552,7 +554,7 @@ function playDreamSceneAudio(sceneName, stepIndex, totalSteps) {
                 gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
                 gain.gain.exponentialRampToValueAtTime(0.045, ctx.currentTime + delay + 0.025);
                 gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + 0.24);
-                osc.connect(gain); gain.connect(ctx.destination);
+                osc.connect(gain); gain.connect(dreamAudioMaster || ctx.destination);
                 osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.26);
             });
         }
@@ -565,7 +567,7 @@ function playDreamSceneAudio(sceneName, stepIndex, totalSteps) {
                 gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.12);
                 gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + i * 0.12 + 0.025);
                 gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.12 + 0.38);
-                osc.connect(gain); gain.connect(ctx.destination);
+                osc.connect(gain); gain.connect(dreamAudioMaster || ctx.destination);
                 osc.start(ctx.currentTime + i * 0.12); osc.stop(ctx.currentTime + i * 0.12 + 0.4);
             });
         }
@@ -577,7 +579,19 @@ function playDreamSceneAudio(sceneName, stepIndex, totalSteps) {
 
 function saveGameProgress(force){if(!currentScene||(!force&&!settings?.autosave))return;try{localStorage.setItem("dreamwalkerProgress",JSON.stringify({sceneName:currentSceneName,step:currentStep,sceneData:currentScene,player:player,updatedAt:Date.now()}));}catch(e){console.warn("Не вдалося зберегти прогрес",e);}}
 function resumeGame(){let d=null;try{d=JSON.parse(localStorage.getItem("dreamwalkerProgress")||"null");}catch(e){}if(!d?.sceneData?.steps?.length){newGame();return;}if(d.player){player=d.player;savePlayer();}currentSceneName=d.sceneName;currentScene=d.sceneData;currentStep=Math.max(0,Math.min(Number(d.step)||0,currentScene.steps.length-1));playSceneAudio(currentSceneName);showStep();}
-function togglePause(force){const layer=document.getElementById("pause-layer");if(!layer)return;const open=typeof force==="boolean"?force:layer.hidden;layer.hidden=!open;if(open){clearInterval(typingTimer);typing=false;revealCurrentText();}}
+function applyRuntimeSettings(){
+    const musicLevel=Math.max(0,Math.min(1,Number(settings.music??70)/100));
+    const soundLevel=Math.max(0,Math.min(1,Number(settings.sound??80)/100));
+    if(sceneMusic)sceneMusic.volume=musicLevel*0.7;
+    if(citySound)citySound.volume=soundLevel*0.25;
+    chapterAmbience.forEach((audio,index)=>fadeChapterAudio(audio,musicLevel*0.58*(index===0?1:0.58),250));
+    chapterOneShots.forEach(audio=>{if(!audio.paused)audio.volume=soundLevel*0.72;});
+    if(dreamAudioMaster&&dreamAudio)dreamAudioMaster.gain.setTargetAtTime(soundLevel,dreamAudio.currentTime,0.08);
+}
+function togglePause(force){const layer=document.getElementById("pause-layer");if(!layer)return;const open=typeof force==="boolean"?force:layer.hidden;layer.hidden=!open;if(open){clearInterval(typingTimer);typing=false;revealCurrentText();const panel=document.getElementById("ingame-settings");if(panel)panel.hidden=true;}}
+function openInGameSettings(){const panel=document.getElementById("ingame-settings");if(!panel)return;panel.hidden=false;["music","sound","text","autosave"].forEach(key=>{const input=document.getElementById("game-"+key);if(!input)return;const label=document.getElementById("game-"+key+"-value");if(label)label.textContent=key==="text"?input.value+"/10":input.value+"%";input.oninput=()=>{if(label)label.textContent=key==="text"?input.value+"/10":input.value+"%";};});}
+function closeInGameSettings(){const panel=document.getElementById("ingame-settings");if(panel)panel.hidden=true;}
+function applyInGameSettings(){settings.music=Number(document.getElementById("game-music").value);settings.sound=Number(document.getElementById("game-sound").value);settings.textSpeed=Number(document.getElementById("game-text").value);settings.autosave=document.getElementById("game-autosave").checked;saveSettings();applyRuntimeSettings();closeInGameSettings();const status=document.getElementById("game-settings-saved");if(status)status.textContent="Зміни збережено";}
 function exitToMenu(){saveGameProgress(true);stopSceneAudio();showMenu();}
 document.addEventListener("keydown",e=>{if(!document.querySelector(".screen"))return;if(e.key==="Escape"){e.preventDefault();togglePause();}else if((e.key===" "||e.key==="Enter")&&!e.repeat&&e.target?.tagName!=="BUTTON"&&document.getElementById("pause-layer")?.hidden!==false){e.preventDefault();nextStep();}});
 
@@ -590,8 +604,8 @@ let chapterOneShotKey = "";
 let chapterAudioFadeTimers = new Map();
 
 function chapterAudioVolume(kind) {
-    const soundLevel = (typeof settings !== "undefined" && settings) ? Number(settings.sound) : 80;
-    const value = Number.isFinite(soundLevel) ? soundLevel / 100 : 0.8;
+    const level = (typeof settings !== "undefined" && settings) ? Number(kind === "bed" ? settings.music : settings.sound) : (kind === "bed" ? 70 : 80);
+    const value = Number.isFinite(level) ? level / 100 : (kind === "bed" ? 0.7 : 0.8);
     return Math.max(0, Math.min(1, value * (kind === "bed" ? 0.58 : 0.72)));
 }
 
@@ -640,7 +654,9 @@ function playChapterOneShot(file, volume = 0.45) {
     if (!file) return;
     const audio = new Audio("assets/sounds/" + file);
     audio.volume = chapterAudioVolume("fx") * (volume / 0.45);
-    audio.play().catch(error => console.warn("Не вдалося відтворити ефект:", file, error));
+    chapterOneShots.add(audio);
+    audio.addEventListener("ended", () => chapterOneShots.delete(audio), { once: true });
+    audio.play().catch(error => { chapterOneShots.delete(audio); console.warn("Не вдалося відтворити ефект:", file, error); });
 }
 
 function setChapterAmbience(files) {

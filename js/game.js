@@ -568,8 +568,9 @@ let chapterLastVisual = "";
 let chapterOneShotKey = "";
 
 function chapterAudioVolume(kind) {
-    const value = Number(settings.sound ?? 80) / 100;
-    return Math.max(0, Math.min(1, value * (kind === "bed" ? 0.30 : 0.42)));
+    const soundLevel = (typeof settings !== "undefined" && settings) ? Number(settings.sound) : 80;
+    const value = Number.isFinite(soundLevel) ? soundLevel / 100 : 0.8;
+    return Math.max(0, Math.min(1, value * (kind === "bed" ? 0.58 : 0.72)));
 }
 
 function stopChapterAudio() {
@@ -586,7 +587,7 @@ function playChapterOneShot(file, volume = 0.45) {
     if (!file) return;
     const audio = new Audio("assets/sounds/" + file);
     audio.volume = chapterAudioVolume("fx") * (volume / 0.45);
-    audio.play().catch(error => console.info("Ефект недоступний:", file, error));
+    audio.play().catch(error => console.warn("Не вдалося відтворити ефект:", file, error));
 }
 
 function setChapterAmbience(files) {
@@ -602,7 +603,7 @@ function setChapterAmbience(files) {
         audio.loop = true;
         audio.volume = chapterAudioVolume("bed") * (index === 0 ? 1 : 0.58);
         chapterAmbience.push(audio);
-        audio.play().catch(error => console.info("Атмосфера недоступна:", file, error));
+        audio.play().catch(error => { console.warn("Не вдалося відтворити атмосферу:", file, error); chapterAmbienceKey = ""; });
     });
 }
 

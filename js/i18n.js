@@ -144,6 +144,7 @@ window.dwLocalizedStep = function(step) {
 
 window.dwLocalizeDOM = function(root=document.getElementById("app")) {
   if (!root) return;
+  document.documentElement.lang = ((typeof settings !== "undefined" ? settings.language : "uk") === "en") ? "en" : "uk";
   const lang = (typeof settings !== "undefined" ? settings.language : "uk") || "uk";
   const map = window.DW_I18N.en || {};
   const reverse = window.DW_I18N.reverse || (window.DW_I18N.reverse = Object.fromEntries(Object.entries(map).map(([uk,en]) => [en,uk])));
@@ -196,7 +197,7 @@ Object.assign(window.DW_I18N.en, {
 "Жвава, відкрита й доброзичлива. Рін легко починає розмову та не боїться показувати емоції.":"Lively, open, and friendly. Rin easily starts conversations and is unafraid to show how she feels.",
 "Рін бере участь у програмі розвитку молодих талантів Aurora Entertainment. Вона стає одним із перших знайомств героїні в новому середовищі.":"Rin is taking part in Aurora Entertainment's young talent development program. She becomes one of the heroine's first acquaintances in this new environment.",
 "Її безпосередність допомагає розрядити напруження, але це не означає, що вона сприймає власну мрію легковажно.":"Her easygoing nature helps put others at ease, but that doesn't mean she takes her own dream lightly.",
-"Аналізує, спокійний, людина, яка звикла бачити загальну картину.":"An analytical mind and the composure of someone used to seeing the bigger picture.",
+"Аналітичний розум і спокій людини, яка звикла бачити загальну картину.":"An analytical mind and the composure of someone used to seeing the bigger picture.",
 "Стриманий, уважний до деталей і раціональний. Ноа рідко говорить зайве та оцінює ситуацію з кількох сторін.":"Reserved, detail-oriented, and rational. Noah rarely says more than necessary and considers situations from several angles.",
 "Працює продюсером і бере участь у керуванні програмою Aurora. Його підхід до роботи побудований на структурі, спостереженні й аналізі.":"He works as a producer and helps oversee Aurora's program. His approach is grounded in structure, observation, and analysis.",
 "За професійною дистанцією поки складно зрозуміти, що саме він думає про учасників. Його оцінка може виявитися важливішою, ніж здається спочатку.":"His professional distance makes it difficult to tell what he thinks of the participants. His assessment may matter more than it first appears.",
@@ -208,4 +209,28 @@ Object.assign(window.DW_I18N.en, {
 "Мудрий і досвідчений. Його історія пов'язана з розвитком Aurora та музичної індустрії.":"Wise and experienced. His story is closely tied to the growth of Aurora and the music industry.",
 "Засновник Aurora Entertainment. Починав із невеликої команди й поступово побудував компанію, що стала одним із помітних гравців індустрії.":"The founder of Aurora Entertainment. He started with a small team and gradually built the company into a notable force in the industry.",
 "Поки що ти знаєш про містера Луна лише з історії компанії. Особисто ви ще не знайомі.":"For now, you know Mr. Loon only through the company's history. You have not met him in person."
+});
+
+Object.assign(window.DW_I18N.en, {
+"23 роки":"23 years old","20 років":"20 years old","28 років":"28 years old","26 років":"26 years old","58 років":"58 years old",
+"Ти вперше звернула увагу на Астру через матеріали Aurora. Її ім'я з'являється на екранах міста, а її кар'єра здається майже недосяжним орієнтиром.":"You first noticed Astra through Aurora's promotional materials. Her name appears on the city's screens, and her career seems almost impossibly far away.",
+"Ви познайомилися в холі Aurora. Рін першою заговорила з тобою, і нове місце стало трохи менш чужим.":"You met in the Aurora lobby. Rin was the first to speak to you, making this unfamiliar place feel a little less strange.",
+"Під час ознайомчої зустрічі Ноа пояснив учасникам принципи програми. Пізніше саме з ним призначили індивідуальну зустріч.":"During the orientation, Noah explained the principles of the program. Later, you were assigned an individual meeting with him.",
+"Ви зустрілися біля комплексу Aurora. Кай заговорив із тобою як журналіст, але розмова виявилася менш формальною, ніж можна було очікувати.":"You met near the Aurora complex. Kai approached you as a journalist, but the conversation turned out to be less formal than you might have expected.",
+"Ти прочитала історію Aurora й дізналася, що компанію заснував містер Лун. Його шлях став частиною історії цього місця.":"You read Aurora's history and learned that the company was founded by Mr. Loon. His journey has become part of this place's story.",
+"Мені здається, спочатку краще трохи поспостерігати. Не хочеться робити поспішні висновки.":"I think it's better to observe for a while first. I don't want to jump to conclusions.",
+"Місце для арту художника":"Artwork by the artist will appear here",
+"ВІДКРИТО":"UNLOCKED","ДОСЬЄ ·":"PROFILE ·",
+"ІСТОРІЯ ЗНАЙОМСТВ":"ENCOUNTER JOURNAL",
+"ПРОФІЛІ":"PROFILES","ЖУРНАЛ":"JOURNAL",
+"ГЛАВА 1":"CHAPTER 1",
+"Глава 1 · Відповідь":"Chapter 1 · The Reply",
+"Глава 1 · Перед від'їздом":"Chapter 1 · Before Departure",
+"Глава 1 · Місто, яке ніколи не спить":"Chapter 1 · The City That Never Sleeps",
+"Глава 1 · Перше знайомство":"Chapter 1 · The First Encounter",
+"Глава 1 · Правила гри":"Chapter 1 · The Rules of the Game",
+"Глава 1 · Перерва":"Chapter 1 · The Break",
+"Глава 1 · Перше завдання":"Chapter 1 · The First Task",
+"Глава 1 · Перший вечір":"Chapter 1 · The First Evening",
+"Глава 1 · Дев'ята ранку":"Chapter 1 · Nine in the Morning"
 });

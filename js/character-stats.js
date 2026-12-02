@@ -137,7 +137,9 @@
       const item = definitions.find(def => def.key === entry.key);
       const label = item ? (language() ? item.en : item.label) : entry.key;
       const date = entry.date ? new Date(entry.date).toLocaleDateString(language() ? "en-US" : "uk-UA", {day:"2-digit",month:"short",year:"numeric"}) : "";
-      return '<article class="dw-stat-history-row"><span class="dw-stat-history-number">' + String(history.length-index).padStart(2,"0") + '</span><div class="dw-stat-history-copy"><b>' + t("choice") + ': ' + escape(entry.choice || "—") + '</b><small>' + escape(entry.scene || "DREAMWALKER") + (date ? " · " + date : "") + '</small></div><span class="dw-stat-history-change">+' + (Number(entry.delta) || 1) + '</span><span class="dw-stat-history-trait">' + label + '</span></article>';
+      const choiceText = language() && typeof window.dwTranslate === "function" ? window.dwTranslate(entry.choice || "—") : (entry.choice || "—");
+      const sceneText = language() && typeof window.dwTranslate === "function" ? window.dwTranslate(entry.scene || "DREAMWALKER") : (entry.scene || "DREAMWALKER");
+      return '<article class="dw-stat-history-row"><span class="dw-stat-history-number">' + String(history.length-index).padStart(2,"0") + '</span><div class="dw-stat-history-copy"><b>' + t("choice") + ': ' + escape(choiceText) + '</b><small>' + escape(sceneText) + (date ? " · " + date : "") + '</small></div><span class="dw-stat-history-change">+' + (Number(entry.delta) || 1) + '</span><span class="dw-stat-history-trait">' + label + '</span></article>';
     }).join("");
     const html = '<main class="dw-character-stats-page"><header class="dw-character-stats-header"><button onclick="closeCharacterStats()">' + t("back") + '</button><span>✦ DREAMWALKER</span></header>' +
       '<section class="dw-character-stats-content"><p class="dw-stats-kicker">' + t("kicker") + '</p><h1>' + t("title") + '</h1><p class="dw-stats-lead">' + t("lead") + '</p>' +

@@ -577,9 +577,24 @@ function showCharacterJournal(view = "profiles", selectedId = null) {
             const item = dreamwalkerCharacters[id];
             return `<article class="journal-entry ${item.color}"><span class="journal-entry-number">${String(index+1).padStart(2,"0")}</span><div><p class="eyebrow">ЗАПИС · ${new Date(journal[id].discoveredAt).toLocaleDateString("uk-UA")}</p><h3>${item.name}</h3><p>${item.journal}</p></div><span class="journal-entry-mark">${item.symbol}</span></article>`;
         }).join("");
-    app.innerHTML = `<main class="menu sub-menu character-journal-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div>
+    app.innerHTML = `<main class="menu sub-menu character-journal-menu"><div class="sub-menu-header"><button class="back-link" onclick="closeCharacterJournal()">← НАЗАД</button><span class="brand-mark">✦ DREAMWALKER</span></div>
       <section class="sub-menu-content character-journal-content"><p class="eyebrow">ЛЮДИ, ЯКІ ЗМІНЮЮТЬ ТВОЮ ІСТОРІЮ</p><h1 class="section-title">Персонажі <span>&</span> журнал</h1><p class="section-lead">Знайомся, спостерігай і збирай власну історію зустрічей.</p>
       <div class="character-journal-tabs"><button class="${view === "profiles" ? "active" : ""}" onclick="showCharacterJournal('profiles')">Профілі <span>${discovered.length}/${ids.length}</span></button><button class="${view === "journal" ? "active" : ""}" onclick="showCharacterJournal('journal')">Журнал <span>${discovered.length}</span></button></div>
       ${view === "profiles" ? `<div class="character-profiles-layout"><nav class="character-index">${profileCards}</nav><div class="character-profile-stage">${detail}</div></div>` : `<div class="character-journal-list">${journalRows || `<div class="character-journal-empty"><span>✧</span><h2>Поки що жодного запису</h2><p>Журнал поповнюватиметься автоматично, коли в історії з'являтимуться нові знайомства.</p></div>`}</div>`}
       </section><footer class="menu-footer"><span>© DREAMWALKER</span><span>ЗУСТРІЧІ, ЯКІ ЗАЛИШАЮТЬСЯ</span></footer></main>`;
+}
+
+let characterJournalReturnToGame = false;
+function openCharacterJournalFromGame() {
+    characterJournalReturnToGame = true;
+    showCharacterJournal();
+}
+function closeCharacterJournal() {
+    if (characterJournalReturnToGame && typeof currentScene !== "undefined" && currentScene) {
+        characterJournalReturnToGame = false;
+        showStep();
+        return;
+    }
+    characterJournalReturnToGame = false;
+    showMenu();
 }

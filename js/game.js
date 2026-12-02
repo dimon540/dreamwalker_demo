@@ -582,8 +582,8 @@ function resumeGame(){let d=null;try{d=JSON.parse(localStorage.getItem("dreamwal
 function applyRuntimeSettings(){
     const musicLevel=Math.max(0,Math.min(1,Number(settings.music??70)/100));
     const soundLevel=Math.max(0,Math.min(1,Number(settings.sound??80)/100));
-    if(sceneMusic)sceneMusic.volume=musicLevel*0.7;
-    if(citySound)citySound.volume=soundLevel*0.25;
+    if(sceneMusic){const progress=currentSceneName==="scene2"&&currentScene?.steps?.length>1?currentStep/(currentScene.steps.length-1):0;sceneMusic.volume=musicLevel*0.7*(currentSceneName==="scene2"?(1-progress*0.75):1);}
+    if(citySound){const progress=currentSceneName==="scene2"&&currentScene?.steps?.length>1?currentStep/(currentScene.steps.length-1):0;citySound.volume=soundLevel*0.25*(currentSceneName==="scene2"?(1-progress):1);}
     chapterAmbience.forEach((audio,index)=>fadeChapterAudio(audio,musicLevel*0.58*(index===0?1:0.58),250));
     chapterOneShots.forEach(audio=>{if(!audio.paused)audio.volume=soundLevel*0.72;});
     if(dreamAudioMaster&&dreamAudio)dreamAudioMaster.gain.setTargetAtTime(soundLevel,dreamAudio.currentTime,0.08);

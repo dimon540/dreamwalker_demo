@@ -151,7 +151,7 @@
       const status = stateText(relationshipState(person));
       const type = (en ? labels.en : labels.uk).types[person.kind] || (en ? "Connection" : "Зв'язок");
       const last = person.history[0];
-      const lastText = last ? (last.summary || (en ? labels.en.memory : labels.uk.memory)) : (en ? person.enIntro || "" : person.intro || "");
+      const lastText = last ? (en ? labels.en.memory : (last.summary || labels.uk.memory)) : (en ? person.enIntro || "" : person.intro || "");
       return '<article class="dw-rel-card dw-rel-' + escape(person.id) + '">' +
         '<div class="dw-rel-card-top"><span class="dw-rel-symbol">' + symbol(person.id) + '</span><span class="dw-rel-kind">' + escape(type) + '</span></div>' +
         '<h2>' + escape(name) + '</h2><p class="dw-rel-role">' + escape(role) + '</p>' +
@@ -164,7 +164,7 @@
       '<section class="dw-rel-content"><p class="dw-rel-kicker">DREAMWALKER · CONNECTIONS</p><h1>' + t("title") + '</h1><p class="dw-rel-subtitle">' + t("subtitle") + '</p>' +
       '<div class="dw-rel-note"><span>✧</span><p>' + t("note") + '</p></div><div class="dw-rel-grid">' + cards + '</div>' +
       '<section class="dw-rel-history"><div class="dw-rel-history-heading"><span>' + t("recent") + '</span><i></i></div>' +
-      (people.some(p => p.history.length) ? people.flatMap(p => p.history.slice(0,3).map(item => ({...item, person: en ? p.en : p.name}))).sort((a,b) => b.date-a.date).slice(0,8).map(item => '<article class="dw-rel-history-row"><b>' + escape(item.person) + '</b><span>' + escape(item.summary || (en ? labels.en.memory : labels.uk.memory)) + '</span><small>' + new Date(item.date).toLocaleDateString(en ? "en-US" : "uk-UA") + '</small></article>').join("") : '<p class="dw-rel-empty">' + t("empty") + '</p>') +
+      (people.some(p => p.history.length) ? people.flatMap(p => p.history.slice(0,3).map(item => ({...item, person: en ? p.en : p.name}))).sort((a,b) => b.date-a.date).slice(0,8).map(item => '<article class="dw-rel-history-row"><b>' + escape(item.person) + '</b><span>' + escape(en ? labels.en.memory : (item.summary || labels.uk.memory)) + '</span><small>' + new Date(item.date).toLocaleDateString(en ? "en-US" : "uk-UA") + '</small></article>').join("") : '<p class="dw-rel-empty">' + t("empty") + '</p>') +
       '</section><button class="dw-rel-return" onclick="closeRelationships()">' + (window.__dwRelationshipsReturnToGame ? t("return") : t("menu")) + ' <span>→</span></button></section></main>';
     let old = document.getElementById("dw-relationships-page");
     if (old) old.remove();

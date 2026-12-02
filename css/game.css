@@ -457,3 +457,49 @@
 @media(prefers-reduced-motion:reduce){
   .screen-intro #dialogue-box{animation:none}
 }
+
+
+/* DREAMWALKER — keep long dialogue from stretching the panel upward */
+.screen-intro #dialogue-box{
+  height:auto;
+  max-height:min(54vh,520px);
+  min-height:0;
+  overflow:hidden;
+}
+.screen-intro #dialogue-box #dialogue{
+  min-height:0;
+  max-height:min(29vh,270px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:3px 12px 8px 0;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(195,169,235,.42) transparent;
+}
+.screen-intro #dialogue-box #dialogue::-webkit-scrollbar{width:4px}
+.screen-intro #dialogue-box #dialogue::-webkit-scrollbar-thumb{
+  background:rgba(195,169,235,.4);border-radius:8px
+}
+.screen-intro #dialogue-box .choice-list{
+  min-height:0;
+  max-height:min(30vh,280px);
+}
+@media(max-width:700px){
+  .screen-intro #dialogue-box{
+    max-height:68vh;
+    overflow-y:auto;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(195,169,235,.35) transparent;
+  }
+  .screen-intro #dialogue-box #dialogue{
+    max-height:27vh;
+    min-height:0;
+    overflow-y:auto;
+    padding-right:8px;
+  }
+  .screen-intro #dialogue-box .choice-list{max-height:24vh}
+}
+@media(max-height:650px) and (min-width:701px){
+  .screen-intro #dialogue-box{max-height:48vh}
+  .screen-intro #dialogue-box #dialogue{max-height:23vh}
+  .screen-intro #dialogue-box .choice-list{max-height:22vh}
+}

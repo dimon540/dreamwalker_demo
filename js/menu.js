@@ -37,14 +37,15 @@ let settings = JSON.parse(
     music:70,
     sound:80,
     textSpeed:5,
-    language:"Українська",
+    language:"uk",
     autosave:true
 
 };
 
 
 function saveSettings(){
-
+    if (settings.language === "Українська") settings.language = "uk";
+    if (settings.language === "English") settings.language = "en";
     localStorage.setItem(
         "dreamwalkerSettings",
         JSON.stringify(settings)
@@ -397,7 +398,7 @@ app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><butto
 <div class="setting-row"><div><b>Музика</b><small>Гучність музичного супроводу</small></div><strong id="musicLabel">${settings.music}%</strong><input id="music" type="range" min="0" max="100" value="${settings.music}"></div>
 <div class="setting-row"><div><b>Звуки</b><small>Атмосфера та звукові ефекти</small></div><strong id="soundLabel">${settings.sound}%</strong><input id="sound" type="range" min="0" max="100" value="${settings.sound}"></div>
 <div class="setting-row"><div><b>Швидкість тексту</b><small>Темп появи діалогів</small></div><strong id="textLabel">${settings.textSpeed}/10</strong><input id="textSpeed" type="range" min="1" max="10" value="${settings.textSpeed}"></div>
-<div class="setting-row setting-select-row"><div><b>Мова</b><small>Мова інтерфейсу</small></div><select id="language"><option ${settings.language==="Українська"?"selected":""}>Українська</option><option disabled>English — незабаром</option></select></div>
+<div class="setting-row setting-select-row"><div><b>Мова</b><small>Мова інтерфейсу</small></div><select id="language"><option value="uk" ${settings.language!=="en"?"selected":""}>Українська</option><option value="en" ${settings.language==="en"?"selected":""}>English</option></select></div>
 <label class="setting-toggle"><span><b>Автозбереження</b><small>Зберігати прогрес автоматично</small></span><input type="checkbox" id="autosave" ${settings.autosave?"checked":""}><i></i></label><div class="settings-actions"><button class="panel-primary" onclick="applySettings()">Зберегти зміни <span>→</span></button><button class="panel-quiet" onclick="showMenu()">Скасувати</button></div></div></section><footer class="menu-footer"><span>© DREAMWALKER</span><span>НАЛАШТУЙ СВОЮ ПОДОРОЖ</span></footer></main>`;
 document.getElementById("music").oninput=function(){document.getElementById("musicLabel").textContent=this.value+"%";};document.getElementById("sound").oninput=function(){document.getElementById("soundLabel").textContent=this.value+"%";};document.getElementById("textSpeed").oninput=function(){document.getElementById("textLabel").textContent=this.value+"/10";};
 }

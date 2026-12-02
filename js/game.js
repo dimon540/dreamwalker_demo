@@ -49,11 +49,12 @@ function showStep() {
     clearInterval(typingTimer);
     typing = false;
 
-    const step = currentScene.steps[currentStep];
-    try { if (typeof registerCharacterDiscoveries === "function") registerCharacterDiscoveries(step); } catch (error) { console.warn("Не вдалося оновити журнал персонажів:", error); }
+    const sourceStep = currentScene.steps[currentStep];
+    const step = typeof window.dwLocalizedStep === "function" ? window.dwLocalizedStep(sourceStep) : sourceStep;
+    try { if (typeof registerCharacterDiscoveries === "function") registerCharacterDiscoveries(sourceStep); } catch (error) { console.warn("Не вдалося оновити журнал персонажів:", error); }
     saveGameProgress();
     try { updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Не вдалося оновити аудіо:", error); }
-    try { updateChapterAudio(currentSceneName, step); } catch (error) { console.warn("Не вдалося оновити аудіо глави:", error); }
+    try { updateChapterAudio(currentSceneName, sourceStep); } catch (error) { console.warn("Не вдалося оновити аудіо глави:", error); }
     try { playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Аудіоефекти сцени недоступні:", error); }
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
     const progressPercent = getStoryProgressPercent();
@@ -70,7 +71,7 @@ function showStep() {
           <div class="scene-vignette"></div>
           <div class="scene-topbar"><div class="scene-brand"><span>✦</span> DREAMWALKER</div><div class="scene-progress"><span style="width:${progressPercent}%"></span></div><button class="scene-pause" type="button" onclick="togglePause()" aria-label="Пауза">Ⅱ</button></div>
           <div id="dialogue-box">
-            <div class="dialogue-topline"><span class="dialogue-chapter">${escapeHtml(currentScene.title || "DREAMWALKER")}</span><span class="dialogue-counter">${String(currentStep + 1).padStart(2,"0")} / ${String(currentScene.steps.length).padStart(2,"0")}</span></div>
+            <div class="dialogue-topline"><span class="dialogue-chapter">${escapeHtml(typeof window.dwTranslate === "function" ? window.dwTranslate(currentScene.title || "DREAMWALKER") : (currentScene.title || "DREAMWALKER"))}</span><span class="dialogue-counter">${String(currentStep + 1).padStart(2,"0")} / ${String(currentScene.steps.length).padStart(2,"0")}</span></div>
             ${speakerMarkup}
             <div id="dialogue" aria-live="polite"></div>
             <div id="choice-list" class="choice-list"></div>
@@ -79,7 +80,7 @@ function showStep() {
             </button>
           </div>
         </div>
-        <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-journal" onclick="openCharacterJournalFromGame()">Профілі та журнал персонажів</button><button class="pause-journal" onclick="openInGameSettings()">Налаштування</button><section id="ingame-settings" class="ingame-settings" hidden><p class="pause-kicker">ТВОЄ СЕРЕДОВИЩЕ</p><h3>Налаштування</h3><label class="ingame-setting"><span>Музика <b id="game-music-value">${settings.music}%</b></span><input id="game-music" type="range" min="0" max="100" value="${settings.music}"></label><label class="ingame-setting"><span>Звуки <b id="game-sound-value">${settings.sound}%</b></span><input id="game-sound" type="range" min="0" max="100" value="${settings.sound}"></label><label class="ingame-setting"><span>Швидкість тексту <b id="game-text-value">${settings.textSpeed}/10</b></span><input id="game-text" type="range" min="1" max="10" value="${settings.textSpeed}"></label><label class="ingame-setting ingame-setting-toggle"><span>Автозбереження</span><input id="game-autosave" type="checkbox" ${settings.autosave?"checked":""}></label><div class="ingame-settings-actions"><button class="pause-resume" onclick="applyInGameSettings()">Зберегти <span>→</span></button><button class="pause-menu" onclick="closeInGameSettings()">Назад</button></div></section><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
+        <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-journal" onclick="openCharacterJournalFromGame()">Профілі та журнал персонажів</button><button class="pause-journal" onclick="openInGameSettings()">Налаштування</button><section id="ingame-settings" class="ingame-settings" hidden><p class="pause-kicker">ТВОЄ СЕРЕДОВИЩЕ</p><h3>Налаштування</h3><label class="ingame-setting"><span>Музика <b id="game-music-value">${settings.music}%</b></span><input id="game-music" type="range" min="0" max="100" value="${settings.music}"></label><label class="ingame-setting"><span>Звуки <b id="game-sound-value">${settings.sound}%</b></span><input id="game-sound" type="range" min="0" max="100" value="${settings.sound}"></label><label class="ingame-setting"><span>Швидкість тексту <b id="game-text-value">${settings.textSpeed}/10</b></span><input id="game-text" type="range" min="1" max="10" value="${settings.textSpeed}"></label><label class="ingame-setting ingame-setting-toggle"><span>Автозбереження</span><input id="game-autosave" type="checkbox" ${settings.autosave?"checked":""}></label><label class="ingame-setting"><span>Мова</span><select id="game-language"><option value="uk" ${settings.language!=="en"?"selected":""}>Українська</option><option value="en" ${settings.language==="en"?"selected":""}>English</option></select></label><div class="ingame-settings-actions"><button class="pause-resume" onclick="applyInGameSettings()">Зберегти <span>→</span></button><button class="pause-menu" onclick="closeInGameSettings()">Назад</button></div></section><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
       </main>
     `;
 
@@ -194,7 +195,7 @@ function revealCurrentText() {
     clearInterval(typingTimer);
     const target = document.getElementById("dialogue");
     if (target && currentScene?.steps[currentStep]) {
-        target.textContent = currentScene.steps[currentStep].text || "";
+        target.textContent = (typeof window.dwTranslate === "function" ? window.dwTranslate(currentScene.steps[currentStep].text || "") : (currentScene.steps[currentStep].text || ""));
         fitDialogueText(target);
     }
     typing = false;
@@ -591,7 +592,7 @@ function applyRuntimeSettings(){
 function togglePause(force){const layer=document.getElementById("pause-layer");if(!layer)return;const open=typeof force==="boolean"?force:layer.hidden;layer.hidden=!open;if(open){clearInterval(typingTimer);typing=false;revealCurrentText();const panel=document.getElementById("ingame-settings");if(panel)panel.hidden=true;}}
 function openInGameSettings(){const panel=document.getElementById("ingame-settings");if(!panel)return;panel.hidden=false;["music","sound","text","autosave"].forEach(key=>{const input=document.getElementById("game-"+key);if(!input)return;const label=document.getElementById("game-"+key+"-value");if(label)label.textContent=key==="text"?input.value+"/10":input.value+"%";input.oninput=()=>{if(label)label.textContent=key==="text"?input.value+"/10":input.value+"%";};});}
 function closeInGameSettings(){const panel=document.getElementById("ingame-settings");if(panel)panel.hidden=true;}
-function applyInGameSettings(){settings.music=Number(document.getElementById("game-music").value);settings.sound=Number(document.getElementById("game-sound").value);settings.textSpeed=Number(document.getElementById("game-text").value);settings.autosave=document.getElementById("game-autosave").checked;saveSettings();applyRuntimeSettings();closeInGameSettings();const status=document.getElementById("game-settings-saved");if(status)status.textContent="Зміни збережено";}
+function applyInGameSettings(){settings.music=Number(document.getElementById("game-music").value);settings.sound=Number(document.getElementById("game-sound").value);settings.textSpeed=Number(document.getElementById("game-text").value);settings.autosave=document.getElementById("game-autosave").checked;settings.language=document.getElementById("game-language").value;saveSettings();applyRuntimeSettings();showStep();togglePause(true);}
 function exitToMenu(){saveGameProgress(true);stopSceneAudio();showMenu();}
 document.addEventListener("keydown",e=>{if(!document.querySelector(".screen"))return;if(e.key==="Escape"){e.preventDefault();togglePause();}else if((e.key===" "||e.key==="Enter")&&!e.repeat&&e.target?.tagName!=="BUTTON"&&document.getElementById("pause-layer")?.hidden!==false){e.preventDefault();nextStep();}});
 

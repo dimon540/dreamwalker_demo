@@ -52,6 +52,7 @@ function showStep() {
     const sourceStep = currentScene.steps[currentStep];
     const step = typeof window.dwLocalizedStep === "function" ? window.dwLocalizedStep(sourceStep) : sourceStep;
     try { if (typeof registerCharacterDiscoveries === "function") registerCharacterDiscoveries(sourceStep); } catch (error) { console.warn("Не вдалося оновити журнал персонажів:", error); }
+    try { if (typeof window.discoverRelationshipFromSpeaker === "function") window.discoverRelationshipFromSpeaker(sourceStep.speaker); } catch (error) { console.warn("Не вдалося оновити взаємини:", error); }
     saveGameProgress();
     try { updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Не вдалося оновити аудіо:", error); }
     try { updateChapterAudio(currentSceneName, sourceStep); } catch (error) { console.warn("Не вдалося оновити аудіо глави:", error); }

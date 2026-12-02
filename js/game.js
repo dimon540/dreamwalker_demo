@@ -39,6 +39,11 @@ function showStep() {
     try { updateSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Не вдалося оновити аудіо:", error); }
     try { playDreamSceneAudio(currentSceneName, currentStep, currentScene.steps.length); } catch (error) { console.warn("Аудіоефекти сцени недоступні:", error); }
     const isChoice = Array.isArray(step.choices) && step.choices.length > 0;
+    const speakerMarkup = step.speaker
+        ? `<div class="speaker character-speaker"><span class="speaker-orbit">✦</span>${escapeHtml(step.speaker)}</div>`
+        : step.name === true
+            ? `<div class="speaker"><span class="speaker-orbit">✦</span>${escapeHtml(player.name || "Єва")}</div>`
+            : `<div class="speaker narrator"><span class="speaker-orbit">✧</span>Оповідач</div>`;
 
     app.innerHTML = `
       <main class="screen screen-intro">
@@ -48,11 +53,11 @@ function showStep() {
           <div class="scene-topbar"><div class="scene-brand"><span>✦</span> DREAMWALKER</div><div class="scene-progress"><span style="width:${Math.round(((currentStep + 1) / currentScene.steps.length) * 100)}%"></span></div><button class="scene-pause" type="button" onclick="togglePause()" aria-label="Пауза">Ⅱ</button></div>
           <div id="dialogue-box">
             <div class="dialogue-topline"><span class="dialogue-chapter">${escapeHtml(currentScene.title || "DREAMWALKER")}</span><span class="dialogue-counter">${String(currentStep + 1).padStart(2,"0")} / ${String(currentScene.steps.length).padStart(2,"0")}</span></div>
-            ${step.name === true ? `<div class="speaker"><span class="speaker-orbit">✦</span>${escapeHtml(player.name || "Єва")}</div>` : `<div class="speaker narrator"><span class="speaker-orbit">✧</span>Оповідач</div>`}
+            ${speakerMarkup}
             <div id="dialogue" aria-live="polite"></div>
             <div id="choice-list" class="choice-list"></div>
             <button id="next-button" class="game-button" type="button" ${isChoice ? "hidden" : ""}>
-              ${step.ending ? "Завершити пролог" : "Далі"} <i>→</i>
+              ${step.chapterEnding ? "Завершити главу" : step.ending ? (currentSceneName === "scene4" ? "Завершити пролог" : "Завершити") : "Далі"} <i>→</i>
             </button>
           </div>
         </div>
@@ -71,7 +76,11 @@ function showStep() {
 
     const bg = document.getElementById("background");
     bg.className = "background-show";
-    if (step.visual === "morning-room") {
+    if (step.visual && step.visual.startsWith("chapter-")) {
+        bg.classList.add("chapter-background");
+        bg.style.backgroundImage = "none";
+        bg.innerHTML = renderChapterPlaceholder(step.visual);
+    } else if (step.visual === "morning-room") {
         bg.classList.add("background-morning-room");
         const roomFocus = currentSceneName === "scene4" && currentStep >= 11 ? "message" : currentSceneName === "scene4" && currentStep >= 10 ? "phone" : "default";
         bg.classList.add(`room-focus-${roomFocus}`);
@@ -108,6 +117,27 @@ function showStep() {
     }
 }
 
+function renderChapterPlaceholder(visual) {
+    const labelMap = {
+        "chapter-room": "HOME", "chapter-packing": "HOME", "chapter-travel": "CITY LINE",
+        "chapter-station": "ARRIVAL", "chapter-lobby": "AURORA ENTERTAINMENT",
+        "chapter-auditorium": "AURORA · TALENT PROGRAM", "chapter-lounge": "LOUNGE",
+        "chapter-studio": "CREATIVE LAB", "chapter-corridor": "AURORA",
+        "chapter-night": "CITY LIGHTS", "chapter-dorm": "RESIDENCE",
+        "chapter-dorm-lounge": "RESIDENCE · COMMON AREA", "chapter-elevator": "27F"
+    };
+    const safeVisual = /^[a-z0-9-]+$/.test(visual) ? visual : "chapter-room";
+    return [
+      '<div class="chapter-visual-art visual-' + safeVisual + '">',
+      '<div class="chapter-art-atmosphere"></div>',
+      '<div class="chapter-art-skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+      '<div class="chapter-art-window"><div class="chapter-art-window-glow"></div></div>',
+      '<div class="chapter-art-architecture"><i></i><i></i><i></i><i></i></div>',
+      '<div class="chapter-art-furniture"><i></i><i></i><i></i></div>',
+      '<div class="chapter-art-sign">' + (labelMap[safeVisual] || "DREAMWALKER") + '</div>',
+      '<div class="chapter-art-floor"></div><div class="chapter-art-grain"></div></div>'
+    ].join("");
+}
 function typeText(value, target) {
     target.textContent = "";
     const text = String(value);
@@ -144,6 +174,11 @@ function chooseOption(index) {
     }
     if (typeof savePlayer === "function") savePlayer();
 
+    const followUp = Array.isArray(choice.after)
+        ? choice.after.map(item => ({ ...item, visual: item.visual || step.visual }))
+        : [];
+    if (followUp.length) currentScene.steps.splice(currentStep + 1, 0, ...followUp);
+
     currentScene.steps[currentStep] = {
         name: true,
         text: choice.reply,
@@ -169,6 +204,8 @@ function nextStep() {
         stopSceneAudio();
         if (currentSceneName === "scene4") {
             showChapterTransition();
+        } else if (step.chapterEnding || currentSceneName.startsWith("chapter1")) {
+            showChapterEnd();
         } else {
             showMenu();
         }
@@ -191,6 +228,21 @@ function nextStep() {
     else showMenu();
 }
 
+function showChapterEnd() {
+    sceneTransitioning = false;
+    if (chapterTransitionTimer) { clearTimeout(chapterTransitionTimer); chapterTransitionTimer = null; }
+    app.innerHTML = [
+      '<main class="chapter-transition chapter-ready chapter-end-screen"><div class="chapter-stars"></div>',
+      '<div class="chapter-orbit chapter-orbit-one"></div><div class="chapter-orbit chapter-orbit-two"></div>',
+      '<header class="chapter-transition-brand"><span>✦</span> DREAMWALKER</header>',
+      '<section class="chapter-transition-content"><p class="chapter-transition-kicker">ПЕРША ЧАСТИНА ТВОЄЇ ІСТОРІЇ</p>',
+      '<div class="chapter-transition-symbol">✧</div><p class="chapter-transition-number">ГЛАВА <b>01</b></p>',
+      '<h1>НОВИЙ ГОРИЗОНТ</h1><p class="chapter-transition-quote">Іноді найважливіші відповіді починаються з нового запитання.</p>',
+      '<p class="chapter-coming-soon">Далі — особиста розмова, яка може змінити все.</p>',
+      '<button class="chapter-return-button" type="button" onclick="showMenu()">До головного меню <span>→</span></button></section>',
+      '<footer class="chapter-transition-footer"><span>ТВОЯ ІСТОРІЯ ПРОДОВЖУЄТЬСЯ</span><span>01 / ∞</span></footer></main>'
+    ].join("");
+}
 function showChapterTransition() {
     sceneTransitioning = true;
     if (chapterTransitionTimer) clearTimeout(chapterTransitionTimer);

@@ -64,7 +64,7 @@ function showMenu(){
 app.innerHTML = `
 <main class="menu menu-home"><div class="menu-atmosphere"></div><div class="menu-topbar"><span class="brand-mark">✦</span><span>DREAMWALKER</span><span class="topbar-edition">VISUAL NOVEL · 2026</span></div>
 <section class="home-layout"><div class="home-copy"><p class="eyebrow">ІСТОРІЯ, ЯКА ПОЧИНАЄТЬСЯ З ТЕБЕ</p><h1 class="hero-title">DREAM<span>WALKER</span></h1><div class="hero-rule"><i></i></div><p class="hero-description">У кожної мрії є своя ціна.<br>У кожного шляху — свій початок.</p><div class="hero-meta"><span>✧</span> ЗНАЙДИ СВІЙ ШЛЯХ <span>·</span> СТВОРИ СВОЮ ІСТОРІЮ</div></div>
-<nav class="main-navigation" aria-label="Головне меню"><button class="nav-primary" onclick="newGame()"><span class="nav-icon">✦</span><span><b>Нова гра</b><small>Почати свою історію</small></span><i>↗</i></button><button onclick="continueGame()"><span class="nav-icon">◷</span><span><b>Продовжити</b><small>Повернутися до історії</small></span><i>↗</i></button><button onclick="openLearningCenter()"><span class="nav-icon">Aa</span><span><b>Вивчати англійську</b><small>Слова з твоєї історії</small></span><i>↗</i></button><button onclick="showChapters()"><span class="nav-icon">▤</span><span><b>Розділи</b><small>Історія та епізоди</small></span><i>↗</i></button><button onclick="showSaves()"><span class="nav-icon">◇</span><span><b>Збереження</b><small>Твої точки повернення</small></span><i>↗</i></button><button onclick="showSettings()"><span class="nav-icon">⚙</span><span><b>Налаштування</b><small>Налаштуй свій досвід</small></span><i>↗</i></button><div class="nav-secondary"><button onclick="showCharacterJournal()">Персонажі</button><span>·</span><button onclick="showCharacterJournal('journal')">Журнал</button><span>·</span><button onclick="showGallery()">Галерея</button><span>·</span><button onclick="showAbout()">Про гру</button></div></nav></section>
+<nav class="main-navigation" aria-label="Головне меню"><button class="nav-primary" onclick="newGame()"><span class="nav-icon">✦</span><span><b>Нова гра</b><small>Почати свою історію</small></span><i>↗</i></button><button onclick="continueGame()"><span class="nav-icon">◷</span><span><b>Продовжити</b><small>Повернутися до історії</small></span><i>↗</i></button><button onclick="openLearningCenter()"><span class="nav-icon">Aa</span><span><b>Вивчати англійську</b><small>Слова з твоєї історії</small></span><i>↗</i></button><button onclick="openCharacterStats(false)"><span class="nav-icon">✧</span><span><b>Особистість</b><small>Риси та зміни героїні</small></span><i>↗</i></button><button onclick="showChapters()"><span class="nav-icon">▤</span><span><b>Розділи</b><small>Історія та епізоди</small></span><i>↗</i></button><button onclick="showSaves()"><span class="nav-icon">◇</span><span><b>Збереження</b><small>Твої точки повернення</small></span><i>↗</i></button><button onclick="showSettings()"><span class="nav-icon">⚙</span><span><b>Налаштування</b><small>Налаштуй свій досвід</small></span><i>↗</i></button><div class="nav-secondary"><button onclick="showCharacterJournal()">Персонажі</button><span>·</span><button onclick="showCharacterJournal('journal')">Журнал</button><span>·</span><button onclick="showGallery()">Галерея</button><span>·</span><button onclick="showAbout()">Про гру</button></div></nav></section>
 <footer class="menu-footer"><span>© DREAMWALKER</span><span>МРІЇ НЕ МАЮТЬ ЄДИНОГО МАРШРУТУ</span><span>UKR / ENG</span></footer></main>`;
 }
 
@@ -92,7 +92,7 @@ function showNameCreate(){
 function confirmName(){
     const field = document.getElementById("playerName");
     const name = (field?.value || "").trim() || "Єва";
-    player = { name, traits: {}, personality: {}, personalityCompleted: false };
+    player = { name, traits: {}, personality: {}, characterStats: {}, statHistory: [], personalityCompleted: false };
     localStorage.removeItem("dreamwalkerCharacterJournal");
     personalityScores = Object.fromEntries(personalityTraitNames.map(key => [key, 0]));
     personalityQuestionIndex = 0;
@@ -259,6 +259,7 @@ function showPersonalityResult(){
     };
     player.personality = { ...personalityScores };
     player.traits = { ...personalityScores };
+    if (typeof initializeCharacterStats === "function") initializeCharacterStats(personalityScores);
     player.personalityCompleted = true;
     savePlayer();
     app.innerHTML = `

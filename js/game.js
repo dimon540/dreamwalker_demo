@@ -9,6 +9,7 @@ let typingTimer = null;
 let sceneMusic = null;
 let citySound = null;
 let sceneTransitioning = false;
+let chapterTransitionTimer = null;
 
 function startScene(sceneName) {
     sceneTransitioning = false;
@@ -166,7 +167,11 @@ function nextStep() {
 
     if (step?.ending) {
         stopSceneAudio();
-        showMenu();
+        if (currentSceneName === "scene4") {
+            showChapterTransition();
+        } else {
+            showMenu();
+        }
         return;
     }
 
@@ -184,6 +189,61 @@ function nextStep() {
 
     if (next && scenes[next]) transitionToScene(next);
     else showMenu();
+}
+
+function showChapterTransition() {
+    sceneTransitioning = true;
+    if (chapterTransitionTimer) clearTimeout(chapterTransitionTimer);
+
+    app.innerHTML = `
+      <main class="chapter-transition chapter-loading">
+        <div class="chapter-stars"></div>
+        <div class="chapter-orbit chapter-orbit-one"></div>
+        <div class="chapter-orbit chapter-orbit-two"></div>
+        <header class="chapter-transition-brand"><span>✦</span> DREAMWALKER</header>
+        <section class="chapter-transition-content">
+          <p class="chapter-transition-kicker">ПРОЛОГ ЗАВЕРШЕНО</p>
+          <div class="chapter-transition-symbol">✧</div>
+          <p class="chapter-transition-number">ГЛАВА <b>01</b></p>
+          <h1>НОВИЙ ГОРИЗОНТ</h1>
+          <p class="chapter-transition-quote">Кожна велика історія починається з одного кроку.</p>
+          <div class="chapter-loading-track"><span></span></div>
+          <p class="chapter-loading-label">ГОТУЄМО НАСТУПНИЙ РОЗДІЛ</p>
+        </section>
+        <footer class="chapter-transition-footer"><span>ТВОЯ ІСТОРІЯ ПРОДОВЖУЄТЬСЯ</span><span>01 / ∞</span></footer>
+      </main>
+    `;
+
+    chapterTransitionTimer = window.setTimeout(() => {
+        chapterTransitionTimer = null;
+        if (scenes.chapter1 && Array.isArray(scenes.chapter1.steps) && scenes.chapter1.steps.length) {
+            startScene("chapter1");
+        } else {
+            showChapterWaitingCard();
+        }
+    }, 2600);
+}
+
+function showChapterWaitingCard() {
+    sceneTransitioning = false;
+    app.innerHTML = `
+      <main class="chapter-transition chapter-ready">
+        <div class="chapter-stars"></div>
+        <div class="chapter-orbit chapter-orbit-one"></div>
+        <div class="chapter-orbit chapter-orbit-two"></div>
+        <header class="chapter-transition-brand"><span>✦</span> DREAMWALKER</header>
+        <section class="chapter-transition-content">
+          <p class="chapter-transition-kicker">ПРОЛОГ ЗАВЕРШЕНО</p>
+          <div class="chapter-transition-symbol">✧</div>
+          <p class="chapter-transition-number">ГЛАВА <b>01</b></p>
+          <h1>НОВИЙ ГОРИЗОНТ</h1>
+          <p class="chapter-transition-quote">Кожна велика історія починається з одного кроку.</p>
+          <p class="chapter-coming-soon">Наступна частина твоєї історії вже близько.</p>
+          <button class="chapter-return-button" type="button" onclick="showMenu()">Повернутися до меню <span>→</span></button>
+        </section>
+        <footer class="chapter-transition-footer"><span>ТВОЯ ІСТОРІЯ ПРОДОВЖУЄТЬСЯ</span><span>01 / ∞</span></footer>
+      </main>
+    `;
 }
 
 function transitionToScene(nextSceneName) {

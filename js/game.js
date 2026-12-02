@@ -79,7 +79,7 @@ function showStep() {
             </button>
           </div>
         </div>
-        <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
+        <div id="pause-layer" class="pause-layer" hidden><div class="pause-card"><p class="pause-kicker">DREAMWALKER</p><div class="pause-star">✦</div><h2>Перепочинь</h2><p>Твоя історія зачекає.</p><button class="pause-resume" onclick="togglePause(false)">Повернутися до історії <span>→</span></button><button class="pause-journal" onclick="openCharacterJournalFromGame()">Профілі та журнал персонажів</button><button class="pause-menu" onclick="exitToMenu()">Зберегти й вийти до меню</button></div></div>
       </main>
     `;
 

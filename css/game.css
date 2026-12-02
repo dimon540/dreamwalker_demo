@@ -214,3 +214,94 @@
 .visual-chapter-elevator .chapter-art-furniture{display:none}
 @keyframes chapterAtmosphere{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,1%,0) scale(1.08)}}
 @keyframes chapterCityDrift{from{transform:translateX(0)}to{transform:translateX(-3%)}}
+
+
+/* DREAMWALKER — dialogue polish and synchronized scene transitions */
+.screen-intro:not(.scene-transition-out)::before{
+  content:"";position:absolute;inset:0;z-index:39;pointer-events:none;
+  background:#070914;animation:dwSceneReveal .78s cubic-bezier(.22,.72,.25,1) forwards
+}
+@keyframes dwSceneReveal{0%{opacity:1}100%{opacity:0}}
+.screen-intro.scene-transition-out:after{
+  animation-duration:.65s;
+}
+#dialogue-box{
+  border-left:1px solid rgba(218,198,255,.13);
+  border-right:1px solid rgba(218,198,255,.08);
+  background:
+    linear-gradient(105deg,rgba(8,10,23,.94),rgba(14,13,31,.9) 65%,rgba(22,17,39,.86)),
+    radial-gradient(ellipse at 90% 0%,rgba(166,132,224,.12),transparent 42%);
+  box-shadow:0 22px 70px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.035) inset;
+  backdrop-filter:blur(14px) saturate(1.12);
+  -webkit-backdrop-filter:blur(14px) saturate(1.12);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(190,164,235,.35) transparent;
+}
+#dialogue-box::-webkit-scrollbar{width:5px}
+#dialogue-box::-webkit-scrollbar-thumb{background:rgba(190,164,235,.32);border-radius:8px}
+.dialogue-topline{min-height:18px}
+.dialogue-chapter{letter-spacing:3.2px;text-shadow:0 0 18px rgba(185,153,239,.18)}
+.dialogue-counter{font-variant-numeric:tabular-nums}
+.speaker{box-shadow:0 4px 18px rgba(0,0,0,.12);animation:dwSpeakerIn .42s ease both}
+.speaker-orbit{box-shadow:0 0 14px rgba(198,168,255,.12)}
+#dialogue{
+  text-wrap:pretty;
+  text-shadow:0 2px 15px rgba(0,0,0,.28);
+}
+.choice-list{counter-reset:dw-choice}
+.choice-button{
+  counter-increment:dw-choice;
+  position:relative;
+  overflow:hidden;
+  min-height:44px;
+  background:linear-gradient(100deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  border-color:rgba(207,187,244,.19);
+  box-shadow:0 4px 15px rgba(0,0,0,.08);
+  animation:dwChoiceIn .42s cubic-bezier(.2,.7,.2,1) both;
+}
+.choice-button:nth-child(1){animation-delay:.04s}
+.choice-button:nth-child(2){animation-delay:.09s}
+.choice-button:nth-child(3){animation-delay:.14s}
+.choice-button:nth-child(4){animation-delay:.19s}
+.choice-button:before{
+  content:"0" counter(dw-choice);
+  display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;
+  color:#d7c3fa;font:700 9px/1 Arial,sans-serif;letter-spacing:.5px;
+  border:1px solid rgba(203,178,246,.3);border-radius:50%;
+  background:rgba(174,143,228,.08);
+  transition:background .22s,border-color .22s,transform .22s;
+}
+.choice-button:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(187,157,239,.12),transparent 72%);
+  transition:opacity .22s;
+}
+.choice-button:hover:before,.choice-button:focus-visible:before{
+  background:rgba(190,159,243,.2);border-color:rgba(229,211,255,.72);transform:scale(1.06)
+}
+.choice-button:hover:after,.choice-button:focus-visible:after{opacity:1}
+.choice-button:focus-visible{outline:2px solid rgba(222,202,255,.8);outline-offset:3px}
+.game-button{
+  color:#21182f;
+  background:linear-gradient(110deg,#eee2ff 0%,#d8c1ff 48%,#bea0ed 100%);
+  box-shadow:0 7px 22px rgba(0,0,0,.22),0 0 20px rgba(178,145,235,.12);
+  transition:transform .22s,filter .22s,box-shadow .22s;
+}
+.game-button:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 10px 27px rgba(0,0,0,.28),0 0 24px rgba(178,145,235,.2)}
+.game-button:focus-visible,.scene-pause:focus-visible{outline:2px solid #e5d4ff;outline-offset:3px}
+.scene-progress span{transition:width .65s cubic-bezier(.22,.72,.25,1)}
+@keyframes dwSpeakerIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dwChoiceIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+  #dialogue-box{
+    max-height:72vh;overflow-y:auto;overscroll-behavior:contain;
+    padding-right:16px;padding-left:21px;
+  }
+  .choice-button{min-height:42px;padding:10px 11px;font-size:12px;line-height:1.4}
+  #dialogue{font-size:clamp(15px,4vw,17px);line-height:1.52}
+  .dialogue-topline{position:sticky;top:-19px;z-index:2;padding-top:2px;background:linear-gradient(180deg,rgba(12,12,28,.98),rgba(12,12,28,.88))}
+}
+@media(prefers-reduced-motion:reduce){
+  .screen-intro:not(.scene-transition-out)::before{animation:none;opacity:0}
+  .speaker,.choice-button{animation:none}
+}

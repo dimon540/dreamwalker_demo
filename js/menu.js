@@ -46,6 +46,7 @@ let settings = JSON.parse(
 function saveSettings(){
     if (settings.language === "Українська") settings.language = "uk";
     if (settings.language === "English") settings.language = "en";
+    if (typeof window.dwLocalizeDOM === "function") window.dwLocalizeDOM();
     localStorage.setItem(
         "dreamwalkerSettings",
         JSON.stringify(settings)

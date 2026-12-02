@@ -838,3 +838,19 @@ Object.assign(window.DW_I18N.en, {
   "Не вдалося відтворити ефект:": "Couldn't play sound effect:",
   "Не вдалося відтворити атмосферу:": "Couldn't play ambience:"
 });
+
+
+// Complete Chapter 1 scene-title set.
+Object.assign(window.DW_I18N.en, {
+  "Глава 1 · Після першого завдання": "Chapter 1 · After the First Assignment",
+  "Глава 1 · Людина за камерою": "Chapter 1 · The Person Behind the Camera",
+  "Глава 1 · Перший вечір": "Chapter 1 · The First Evening",
+  "Глава 1 · Дев'ята ранку": "Chapter 1 · Nine in the Morning",
+  "Глава 1 · Перше завдання": "Chapter 1 · The First Assignment",
+  "Глава 1 · Перерва": "Chapter 1 · The Break",
+  "Глава 1 · Правила гри": "Chapter 1 · The Rules of the Game",
+  "Глава 1 · Перше знайомство": "Chapter 1 · First Impressions",
+  "Глава 1 · Місто, яке ніколи не спить": "Chapter 1 · The City That Never Sleeps",
+  "Глава 1 · Перед від'їздом": "Chapter 1 · Before the Journey",
+  "Глава 1 · Відповідь": "Chapter 1 · The Reply"
+});

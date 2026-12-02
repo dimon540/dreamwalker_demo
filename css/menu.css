@@ -828,3 +828,6 @@ button {
 .save-slot-card .panel-primary:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.5);}
 @media(max-width:760px){.save-slots-grid{grid-template-columns:1fr 1fr;}.save-slot-card{min-height:245px;}}
 @media(max-width:520px){.save-slots-grid{grid-template-columns:1fr;}.save-autosave-card{align-items:flex-start;flex-direction:column;padding:20px;}.save-slot-card{min-height:220px;}}
+
+.save-slot-overwrite{padding:10px 4px;border:0;background:none;color:rgba(205,185,244,.78);font-size:12px;cursor:pointer;}
+.save-slot-overwrite:hover{color:#fff;}

@@ -62,7 +62,7 @@ function showMenu(){
 app.innerHTML = `
 <main class="menu menu-home"><div class="menu-atmosphere"></div><div class="menu-topbar"><span class="brand-mark">✦</span><span>DREAMWALKER</span><span class="topbar-edition">VISUAL NOVEL · 2026</span></div>
 <section class="home-layout"><div class="home-copy"><p class="eyebrow">ІСТОРІЯ, ЯКА ПОЧИНАЄТЬСЯ З ТЕБЕ</p><h1 class="hero-title">DREAM<span>WALKER</span></h1><div class="hero-rule"><i></i></div><p class="hero-description">У кожної мрії є своя ціна.<br>У кожного шляху — свій початок.</p><div class="hero-meta"><span>✧</span> ЗНАЙДИ СВІЙ ШЛЯХ <span>·</span> СТВОРИ СВОЮ ІСТОРІЮ</div></div>
-<nav class="main-navigation" aria-label="Головне меню"><button class="nav-primary" onclick="newGame()"><span class="nav-icon">✦</span><span><b>Нова гра</b><small>Почати свою історію</small></span><i>↗</i></button><button onclick="continueGame()"><span class="nav-icon">◷</span><span><b>Продовжити</b><small>Повернутися до історії</small></span><i>↗</i></button><button onclick="showChapters()"><span class="nav-icon">▤</span><span><b>Розділи</b><small>Історія та епізоди</small></span><i>↗</i></button><button onclick="showSaves()"><span class="nav-icon">◇</span><span><b>Збереження</b><small>Твої точки повернення</small></span><i>↗</i></button><button onclick="showSettings()"><span class="nav-icon">⚙</span><span><b>Налаштування</b><small>Налаштуй свій досвід</small></span><i>↗</i></button><div class="nav-secondary"><button onclick="showGallery()">Галерея</button><span>·</span><button onclick="showAbout()">Про гру</button></div></nav></section>
+<nav class="main-navigation" aria-label="Головне меню"><button class="nav-primary" onclick="newGame()"><span class="nav-icon">✦</span><span><b>Нова гра</b><small>Почати свою історію</small></span><i>↗</i></button><button onclick="continueGame()"><span class="nav-icon">◷</span><span><b>Продовжити</b><small>Повернутися до історії</small></span><i>↗</i></button><button onclick="showChapters()"><span class="nav-icon">▤</span><span><b>Розділи</b><small>Історія та епізоди</small></span><i>↗</i></button><button onclick="showSaves()"><span class="nav-icon">◇</span><span><b>Збереження</b><small>Твої точки повернення</small></span><i>↗</i></button><button onclick="showSettings()"><span class="nav-icon">⚙</span><span><b>Налаштування</b><small>Налаштуй свій досвід</small></span><i>↗</i></button><div class="nav-secondary"><button onclick="showCharacterJournal()">Персонажі</button><span>·</span><button onclick="showCharacterJournal(\'journal\')">Журнал</button><span>·</span><button onclick="showGallery()">Галерея</button><span>·</span><button onclick="showAbout()">Про гру</button></div></nav></section>
 <footer class="menu-footer"><span>© DREAMWALKER</span><span>МРІЇ НЕ МАЮТЬ ЄДИНОГО МАРШРУТУ</span><span>UKR / ENG</span></footer></main>`;
 }
 
@@ -91,6 +91,7 @@ function confirmName(){
     const field = document.getElementById("playerName");
     const name = (field?.value || "").trim() || "Єва";
     player = { name, traits: {}, personality: {}, personalityCompleted: false };
+    localStorage.removeItem("dreamwalkerCharacterJournal");
     personalityScores = Object.fromEntries(personalityTraitNames.map(key => [key, 0]));
     personalityQuestionIndex = 0;
     personalityChosenTraits = [];
@@ -450,3 +451,135 @@ app.innerHTML = `<main class="menu sub-menu"><div class="sub-menu-header"><butto
 // START
 
 showMenu();
+
+
+// =========================
+// CHARACTER PROFILES & JOURNAL
+// =========================
+
+const dreamwalkerCharacters = {
+    astra: {
+        name: "Астра Лі",
+        role: "Артистка · головна зірка свого покоління",
+        age: "23 роки",
+        symbol: "✦",
+        color: "astra",
+        short: "Її присутність відчувається навіть тоді, коли вона мовчить.",
+        personality: "Спокійна, упевнена й зібрана. Астра не прагне привертати увагу гучними жестами — її сила в природній впевненості.",
+        known: "Одна з найвідоміших артисток свого покоління. Її виступи й музика стали орієнтиром для багатьох молодих виконавців.",
+        detail: "За стриманістю Астри стоїть людина, яка дуже серйозно ставиться до власної справи. Поки що ти знаєш про неї переважно з публічних виступів і матеріалів Aurora.",
+        journal: "Ти вперше звернула увагу на Астру через матеріали Aurora. Її ім'я з'являється на екранах міста, а її кар'єра здається майже недосяжним орієнтиром."
+    },
+    rin: {
+        name: "Рін Хара",
+        role: "Молода артистка · учасниця програми",
+        age: "20 років",
+        symbol: "☄",
+        color: "rin",
+        short: "Щира енергія, за якою легко помітити справжню зацікавленість людьми.",
+        personality: "Жвава, відкрита й доброзичлива. Рін легко починає розмову та не боїться показувати емоції.",
+        known: "Рін бере участь у програмі розвитку молодих талантів Aurora Entertainment. Вона стає одним із перших знайомств героїні в новому середовищі.",
+        detail: "Її безпосередність допомагає розрядити напруження, але це не означає, що вона сприймає власну мрію легковажно.",
+        journal: "Ви познайомилися в холі Aurora. Рін першою заговорила з тобою, і нове місце стало трохи менш чужим."
+    },
+    noah: {
+        name: "Ноа Кім",
+        role: "Продюсер · керівник програми",
+        age: "28 років",
+        symbol: "♛",
+        color: "noah",
+        short: "Аналітичний розум і спокій людини, яка звикла бачити загальну картину.",
+        personality: "Стриманий, уважний до деталей і раціональний. Ноа рідко говорить зайве та оцінює ситуацію з кількох сторін.",
+        known: "Працює продюсером і бере участь у керуванні програмою Aurora. Його підхід до роботи побудований на структурі, спостереженні й аналізі.",
+        detail: "За професійною дистанцією поки складно зрозуміти, що саме він думає про учасників. Його оцінка може виявитися важливішою, ніж здається спочатку.",
+        journal: "Під час ознайомчої зустрічі Ноа пояснив учасникам принципи програми. Пізніше саме з ним призначили індивідуальну зустріч."
+    },
+    kai: {
+        name: "Кай Морріс",
+        role: "Музичний журналіст",
+        age: "26 років",
+        symbol: "◎",
+        color: "kai",
+        short: "Комунікабельний співрозмовник, який не боїться ставити прямі запитання.",
+        personality: "Відкритий, товариський і чесний. Кай легко підтримує розмову, але за невимушеністю ховається професійна уважність.",
+        known: "Працює музичним журналістом і цікавиться людьми та процесами всередині музичної індустрії.",
+        detail: "Його запитання можуть змусити подивитися на власні прагнення під іншим кутом. Поки що ти знаєш про нього небагато.",
+        journal: "Ви зустрілися біля комплексу Aurora. Кай заговорив із тобою як журналіст, але розмова виявилася менш формальною, ніж можна було очікувати."
+    },
+    loon: {
+        name: "Містер Лун",
+        role: "Засновник Aurora Entertainment",
+        age: "58 років",
+        symbol: "☾",
+        color: "loon",
+        short: "Людина, яка перетворила невелику команду на впливову компанію.",
+        personality: "Мудрий і досвідчений. Його історія пов'язана з розвитком Aurora та музичної індустрії.",
+        known: "Засновник Aurora Entertainment. Починав із невеликої команди й поступово побудував компанію, що стала одним із помітних гравців індустрії.",
+        detail: "Поки що ти знаєш про містера Луна лише з історії компанії. Особисто ви ще не знайомі.",
+        journal: "Ти прочитала історію Aurora й дізналася, що компанію заснував містер Лун. Його шлях став частиною історії цього місця."
+    }
+};
+
+function readCharacterJournal() {
+    try {
+        const value = JSON.parse(localStorage.getItem("dreamwalkerCharacterJournal") || "{}");
+        return value && typeof value === "object" ? value : {};
+    } catch (_) { return {}; }
+}
+
+function discoverDreamwalkerCharacter(id) {
+    if (!dreamwalkerCharacters[id]) return;
+    const journal = readCharacterJournal();
+    if (journal[id]) return;
+    journal[id] = { discoveredAt: Date.now() };
+    try { localStorage.setItem("dreamwalkerCharacterJournal", JSON.stringify(journal)); } catch (_) {}
+}
+
+function registerCharacterDiscoveries(step) {
+    if (!step) return;
+    const text = [step.speaker, step.text].filter(Boolean).join(" ").toLocaleLowerCase("uk-UA");
+    const checks = [
+        ["astra", ["астра лі", "астра"]],
+        ["rin", ["рін хара", "рін"]],
+        ["noah", ["ноа кім", "ноа"]],
+        ["kai", ["кай морріс", "кай"]],
+        ["loon", ["містер лун", "містер лун"]]
+    ];
+    checks.forEach(([id, variants]) => {
+        if (variants.some(name => text.includes(name))) discoverDreamwalkerCharacter(id);
+    });
+}
+
+function showCharacterJournal(view = "profiles", selectedId = null) {
+    const journal = readCharacterJournal();
+    const ids = Object.keys(dreamwalkerCharacters);
+    const discovered = ids.filter(id => journal[id]);
+    const activeId = selectedId && journal[selectedId] ? selectedId : (discovered[0] || null);
+    const active = activeId ? dreamwalkerCharacters[activeId] : null;
+    const profileCards = ids.map(id => {
+        const item = dreamwalkerCharacters[id];
+        const unlocked = !!journal[id];
+        return `<button class="character-index-card ${item.color} ${unlocked ? "is-known" : "is-locked"} ${activeId === id ? "is-active" : ""}" onclick="showCharacterJournal('profiles','${id}')" ${unlocked ? "" : "disabled"}>
+            <span class="character-index-symbol">${unlocked ? item.symbol : "?"}</span>
+            <span class="character-index-copy"><b>${unlocked ? item.name : "Невідомий персонаж"}</b><small>${unlocked ? item.role : "Буде відкрито під час історії"}</small></span>
+            <span class="character-index-arrow">${unlocked ? "↗" : "·"}</span>
+        </button>`;
+    }).join("");
+    const detail = active ? `<article class="character-profile-detail ${active.color}">
+        <div class="character-profile-art"><span class="character-art-orbit">${active.symbol}</span><small>ІЛЮСТРАЦІЯ ПЕРСОНАЖА</small><span class="character-art-note">МІСЦЕ ДЛЯ АРТУ ХУДОЖНИКА</span></div>
+        <div class="character-profile-body"><p class="eyebrow">ДОСЬЄ · ${active.role.toLocaleUpperCase("uk-UA")}</p><h2>${active.name}</h2><p class="character-profile-age">${active.age}</p><p class="character-profile-quote">«${active.short}»</p>
+        <div class="character-fact-grid"><section><span>ХАРАКТЕР</span><p>${active.personality}</p></section><section><span>ЩО ВІДОМО</span><p>${active.known}</p></section></div>
+        <p class="character-profile-detail-text">${active.detail}</p><div class="character-profile-foot"><span>ЗАПИС ВІДКРИТО</span><time>${new Date(journal[activeId].discoveredAt).toLocaleDateString("uk-UA")}</time></div></div>
+      </article>` : `<div class="character-journal-empty"><span>✧</span><h2>Історія знайомств ще попереду</h2><p>Коли ти зустрінеш персонажів або дізнаєшся про них під час історії, їхні профілі з'являться тут.</p></div>`;
+    const journalRows = discovered
+        .sort((a,b) => journal[a].discoveredAt - journal[b].discoveredAt)
+        .map((id,index) => {
+            const item = dreamwalkerCharacters[id];
+            return `<article class="journal-entry ${item.color}"><span class="journal-entry-number">${String(index+1).padStart(2,"0")}</span><div><p class="eyebrow">ЗАПИС · ${new Date(journal[id].discoveredAt).toLocaleDateString("uk-UA")}</p><h3>${item.name}</h3><p>${item.journal}</p></div><span class="journal-entry-mark">${item.symbol}</span></article>`;
+        }).join("");
+    app.innerHTML = `<main class="menu sub-menu character-journal-menu"><div class="sub-menu-header"><button class="back-link" onclick="showMenu()">← ГОЛОВНЕ МЕНЮ</button><span class="brand-mark">✦ DREAMWALKER</span></div>
+      <section class="sub-menu-content character-journal-content"><p class="eyebrow">ЛЮДИ, ЯКІ ЗМІНЮЮТЬ ТВОЮ ІСТОРІЮ</p><h1 class="section-title">Персонажі <span>&</span> журнал</h1><p class="section-lead">Знайомся, спостерігай і збирай власну історію зустрічей.</p>
+      <div class="character-journal-tabs"><button class="${view === "profiles" ? "active" : ""}" onclick="showCharacterJournal('profiles')">Профілі <span>${discovered.length}/${ids.length}</span></button><button class="${view === "journal" ? "active" : ""}" onclick="showCharacterJournal('journal')">Журнал <span>${discovered.length}</span></button></div>
+      ${view === "profiles" ? `<div class="character-profiles-layout"><nav class="character-index">${profileCards}</nav><div class="character-profile-stage">${detail}</div></div>` : `<div class="character-journal-list">${journalRows || `<div class="character-journal-empty"><span>✧</span><h2>Поки що жодного запису</h2><p>Журнал поповнюватиметься автоматично, коли в історії з'являтимуться нові знайомства.</p></div>`}</div>`}
+      </section><footer class="menu-footer"><span>© DREAMWALKER</span><span>ЗУСТРІЧІ, ЯКІ ЗАЛИШАЮТЬСЯ</span></footer></main>`;
+}

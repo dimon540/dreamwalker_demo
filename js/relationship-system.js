@@ -52,6 +52,7 @@
   function load() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) {}
+    if (typeof player !== "undefined" && player && player.relationshipData && typeof player.relationshipData === "object") saved = player.relationshipData;
     const people = saved.people && typeof saved.people === "object" ? saved.people : {};
     Object.keys(defaults).forEach(id => {
       if (!people[id]) people[id] = freshRecord({ id, ...defaults[id] });
@@ -65,7 +66,9 @@
 
   let data = load();
   function persist() {
+    if (typeof player !== "undefined" && player && typeof player === "object") player.relationshipData = JSON.parse(JSON.stringify(data));
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (error) { console.warn("Could not save relationship data", error); }
+    try { if (typeof savePlayer === "function") savePlayer(); } catch (_) {}
   }
 
   window.registerRelationshipCharacter = function (person) {
@@ -180,6 +183,13 @@
 
   window.getRelationshipSnapshot = function () {
     return JSON.parse(JSON.stringify(data));
+  };
+  window.restoreRelationshipData = function (snapshot) {
+    if (!snapshot || typeof snapshot !== "object" || !snapshot.people) return false;
+    data = { version: VERSION, people: snapshot.people, appliedChoices: Array.isArray(snapshot.appliedChoices) ? snapshot.appliedChoices : [] };
+    Object.keys(defaults).forEach(id => { if (!data.people[id]) data.people[id] = freshRecord({ id, ...defaults[id] }); });
+    persist();
+    return true;
   };
   window.resetRelationshipsForNewGame = function () {
     data = { version: VERSION, people: {}, appliedChoices: [] };

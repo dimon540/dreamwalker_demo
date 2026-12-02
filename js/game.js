@@ -583,7 +583,7 @@ function playDreamSceneAudio(sceneName, stepIndex, totalSteps) {
 }
 
 function saveGameProgress(force){if(!currentScene||(!force&&!settings?.autosave))return;try{localStorage.setItem("dreamwalkerProgress",JSON.stringify({sceneName:currentSceneName,step:currentStep,sceneData:currentScene,player:player,updatedAt:Date.now()}));}catch(e){console.warn("Не вдалося зберегти прогрес",e);}}
-function resumeGame(){let d=null;try{d=JSON.parse(localStorage.getItem("dreamwalkerProgress")||"null");}catch(e){}if(!d?.sceneData?.steps?.length){newGame();return;}if(d.player){player=d.player;savePlayer();}currentSceneName=d.sceneName;currentScene=d.sceneData;currentStep=Math.max(0,Math.min(Number(d.step)||0,currentScene.steps.length-1));playSceneAudio(currentSceneName);showStep();}
+function resumeGame(){let d=null;try{d=JSON.parse(localStorage.getItem("dreamwalkerProgress")||"null");}catch(e){}if(!d?.sceneData?.steps?.length){newGame();return;}if(d.player){player=d.player;if(typeof window.restoreRelationshipData==="function")window.restoreRelationshipData(player.relationshipData);savePlayer();}currentSceneName=d.sceneName;currentScene=d.sceneData;currentStep=Math.max(0,Math.min(Number(d.step)||0,currentScene.steps.length-1));playSceneAudio(currentSceneName);showStep();}
 function applyRuntimeSettings(){
     const musicLevel=Math.max(0,Math.min(1,Number(settings.music??70)/100));
     const soundLevel=Math.max(0,Math.min(1,Number(settings.sound??80)/100));

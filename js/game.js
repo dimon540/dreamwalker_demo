@@ -387,6 +387,7 @@ function updateSceneAudio(sceneName, stepIndex, totalSteps) {
 
 function stopSceneAudio() {
     stopDreamLayers();
+    if (typeof stopChapterAudio === "function") stopChapterAudio();
     [sceneMusic, citySound].forEach(audio => {
         if (!audio) return;
         audio.pause();
@@ -561,11 +562,12 @@ function exitToMenu(){saveGameProgress(true);stopSceneAudio();showMenu();}
 document.addEventListener("keydown",e=>{if(!document.querySelector(".screen"))return;if(e.key==="Escape"){e.preventDefault();togglePause();}else if((e.key===" "||e.key==="Enter")&&!e.repeat&&e.target?.tagName!=="BUTTON"&&document.getElementById("pause-layer")?.hidden!==false){e.preventDefault();nextStep();}});
 
 
-// Chapter 1 audio: persistent ambience beds + one-shot scene details.
+// Chapter 1 audio: layered ambience with gentle crossfades between locations.
 let chapterAmbience = [];
 let chapterAmbienceKey = "";
 let chapterLastVisual = "";
 let chapterOneShotKey = "";
+let chapterAudioFadeTimers = new Map();
 
 function chapterAudioVolume(kind) {
     const soundLevel = (typeof settings !== "undefined" && settings) ? Number(settings.sound) : 80;
@@ -573,10 +575,41 @@ function chapterAudioVolume(kind) {
     return Math.max(0, Math.min(1, value * (kind === "bed" ? 0.58 : 0.72)));
 }
 
-function stopChapterAudio() {
-    chapterAmbience.forEach(audio => {
+function fadeChapterAudio(audio, targetVolume, duration = 750, onComplete) {
+    if (!audio) return;
+    const previousTimer = chapterAudioFadeTimers.get(audio);
+    if (previousTimer) window.clearInterval(previousTimer);
+
+    const startVolume = Number.isFinite(audio.volume) ? audio.volume : 0;
+    const startedAt = Date.now();
+    const tick = () => {
+        const progress = Math.min(1, (Date.now() - startedAt) / duration);
+        audio.volume = Math.max(0, Math.min(1, startVolume + (targetVolume - startVolume) * progress));
+        if (progress >= 1) {
+            const timer = chapterAudioFadeTimers.get(audio);
+            if (timer) window.clearInterval(timer);
+            chapterAudioFadeTimers.delete(audio);
+            if (onComplete) onComplete();
+        }
+    };
+    if (duration <= 0) {
+        audio.volume = targetVolume;
+        if (onComplete) onComplete();
+        return;
+    }
+    const timer = window.setInterval(tick, 35);
+    chapterAudioFadeTimers.set(audio, timer);
+    tick();
+}
+
+function fadeOutChapterAudio(audio, duration = 650) {
+    fadeChapterAudio(audio, 0, duration, () => {
         try { audio.pause(); audio.currentTime = 0; } catch (_) {}
     });
+}
+
+function stopChapterAudio() {
+    chapterAmbience.forEach(audio => fadeOutChapterAudio(audio, 500));
     chapterAmbience = [];
     chapterAmbienceKey = "";
     chapterLastVisual = "";
@@ -593,17 +626,27 @@ function playChapterOneShot(file, volume = 0.45) {
 function setChapterAmbience(files) {
     const key = files.join("|");
     if (key === chapterAmbienceKey) return;
-    chapterAmbience.forEach(audio => {
-        try { audio.pause(); audio.currentTime = 0; } catch (_) {}
-    });
+
+    const previousLayers = chapterAmbience.slice();
+    previousLayers.forEach(audio => fadeOutChapterAudio(audio, 850));
+
     chapterAmbience = [];
     chapterAmbienceKey = key;
+
     files.forEach((file, index) => {
         const audio = new Audio("assets/music/" + file);
         audio.loop = true;
-        audio.volume = chapterAudioVolume("bed") * (index === 0 ? 1 : 0.58);
+        audio.volume = 0;
         chapterAmbience.push(audio);
-        audio.play().catch(error => { console.warn("Не вдалося відтворити атмосферу:", file, error); chapterAmbienceKey = ""; });
+        const targetVolume = chapterAudioVolume("bed") * (index === 0 ? 1 : 0.58);
+        audio.play().then(() => {
+            // Ignore a late play() resolution if this layer has already been replaced.
+            if (chapterAmbience.includes(audio)) fadeChapterAudio(audio, targetVolume, 950);
+            else fadeOutChapterAudio(audio, 350);
+        }).catch(error => {
+            console.warn("Не вдалося відтворити атмосферу:", file, error);
+            if (chapterAmbienceKey === key) chapterAmbienceKey = "";
+        });
     });
 }
 
@@ -642,8 +685,6 @@ function updateChapterAudio(sceneName, step) {
         chapterLastVisual = visual;
     }
 
-    // Small phone and interface details are tied to the actual story beat,
-    // not to every dialogue line, so they never repeat while advancing text.
     const text = String(step.text || "");
     if (/ліфт зупиняється|лунає тихий сигнал/i.test(text) && chapterOneShotKey !== "elevator-arrival") {
         playChapterOneShot("elevator_ding.mp3", 0.42);

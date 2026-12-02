@@ -854,3 +854,20 @@ Object.assign(window.DW_I18N.en, {
   "Глава 1 · Перед від'їздом": "Chapter 1 · Before the Journey",
   "Глава 1 · Відповідь": "Chapter 1 · The Reply"
 });
+
+
+// Chapter transitions and final small interface labels.
+Object.assign(window.DW_I18N.en, {
+  "DREAMWALKER · ТВОЯ ІСТОРІЯ": "DREAMWALKER · YOUR STORY",
+  "← Назад": "← Back",
+  "← ГОЛОВНЕ МЕНЮ": "← MAIN MENU",
+  "· Епізод": "· Episode",
+  "журнал": "journal",
+  "ПРОЛОГ ЗАВЕРШЕНО": "PROLOGUE COMPLETE",
+  "ГЛАВА": "CHAPTER",
+  "НОВИЙ ГОРИЗОНТ": "A NEW HORIZON",
+  "Кожна велика історія починається з одного кроку.": "Every great story begins with a single step.",
+  "ГОТУЄМО НАСТУПНИЙ РОЗДІЛ": "PREPARING THE NEXT CHAPTER",
+  "ТВОЯ ІСТОРІЯ ПРОДОВЖУЄТЬСЯ": "YOUR STORY CONTINUES",
+  "Наступна частина твоєї історії вже близько.": "The next part of your story is just around the corner."
+});

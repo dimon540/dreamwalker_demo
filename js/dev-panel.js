@@ -153,7 +153,8 @@
           currentStep = Math.max(0, Math.min(scene.steps.length - 1, requested - 1));
           showStep();
         }
-        renderPanel();
+        // Close the overlay after navigation so the selected scene is visible.
+        closePanel();
       }
       if (action === "copy") {
         try {
